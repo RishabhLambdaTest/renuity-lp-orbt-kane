@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The first option in the General tab's phone lookup selector is \"Dial Five9\".","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"Dial Five9"}}}

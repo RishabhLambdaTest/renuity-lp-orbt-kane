@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Before Transfer is used, the Market list is locked.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"Market list locked before Transfer","baseline":null}}}

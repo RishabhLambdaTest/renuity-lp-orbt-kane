@@ -1,0 +1,9 @@
+anchor: ac-44
+combinatorial:
+  reason: judged from user-reach-only risk, degraded to 1 because the sole input is last name. No numeric/length limits are stated, so BVA cannot generate evidence-backed values. State-flow is limited to search → results; CRUD, API, concurrency, idempotency, time, currency, files and notifications do not apply. Auth is setup only; a11y/i18n/responsiveness and latency have no cold-call-specific promise. Five candidates, max_pairs=3; ranked first.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: inferred'
+profile_family: unspecified
+surface_state: absent
+technique: 'Equivalence partitioning: known matching last name. Search/list filtering and result-set membership; strength=2 judged from user-reach-only risk, degraded to 1 because the sole input is last name. No numeric/length limits are stated, so BVA cannot generate evidence-backed values. State-flow is limited to search → results; CRUD, API, concurrency, idempotency, time, currency, files and notifications do not apply. Auth is setup only; a11y/i18n/responsiveness and latency have no cold-call-specific promise. Five candidates, max_pairs=3; ranked first.'

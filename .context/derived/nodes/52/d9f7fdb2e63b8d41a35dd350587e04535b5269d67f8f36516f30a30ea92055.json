@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After Log Out, directly opening /Start.html does not show the authenticated Start page.","kind":"forbidden-presence","risk":"high","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"authenticated Start page after opening /Start.html following Log Out","baseline":null}}}

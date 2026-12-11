@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing another numbered dashboard in the Executive dashboard selector loads that dashboard's charts.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"charts for the newly selected numbered dashboard"}}}

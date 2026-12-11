@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing WEEK changes the Personal Calendar from month view to week view.","kind":"state-transition","risk":"low","derived":true,"expected_answer":{"kind":"state-transition","operator":"equals","operand":"week view","baseline":"month view"}}}

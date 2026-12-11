@@ -1,0 +1,9 @@
+anchor: ac-137
+combinatorial:
+  reason: (money/data-loss), degraded to 1 for a single field. No source-backed validation, concurrency or retry contract; budget ceiling=3 of 4 candidates.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: CRUD persistence and state flow apply; contract save is a distinct revenue outcome from financing. EQP valid authorized change only; no contract numeric bound stated for BVA. Risk gate strength=3 (money/data-loss), degraded to 1 for a single field. No source-backed validation, concurrency or retry contract; budget ceiling=3 of 4 candidates.

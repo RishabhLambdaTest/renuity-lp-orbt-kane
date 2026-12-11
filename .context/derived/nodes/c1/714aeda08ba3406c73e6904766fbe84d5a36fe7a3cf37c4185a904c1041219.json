@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Presentation displays sales totals.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"sales totals on Presentation"}}}

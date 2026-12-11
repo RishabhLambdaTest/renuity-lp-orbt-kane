@@ -1,0 +1,9 @@
+anchor: ac-182
+combinatorial:
+  reason: ; there is only one independently varied appointment-time class and thus no covering array. Other profiles have no additional specified outcome. No budget ceiling.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Replaces sc-56 because uc-38 now specifies the transferred lead market and the time-to-slot mapping; no independent configured location is the oracle. State/flow, CRUD observation, temporal delay and equivalence partitioning apply. Mapping partitions minutes after midnight into 0–719→7am, 720–899→12pm, 900–1079→3pm, 1080–1439→6pm. expand_bva returned [-1,0,1,718,719,720], [0,719,720,721,898,899,900], [0,899,900,901,1078,1079,1080], [0,1079,1080,1081,1438,1439,1440]; 0–1439 are valid appointment-time representatives, -1 and 1440 are invalid with no specified error behavior, so not asserted. A single configured appointment is observed in its derived slot; the fixture does not establish states for separate boundary appointments. Data-loss risk requests covering strength=3; there is only one independently varied appointment-time class and thus no covering array. Other profiles have no additional specified outcome. No budget ceiling.

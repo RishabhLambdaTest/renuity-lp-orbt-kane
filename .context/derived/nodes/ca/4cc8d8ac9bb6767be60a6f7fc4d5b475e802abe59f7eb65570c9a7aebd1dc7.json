@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After saving, the new lead row displays the selected appointment date and time.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"{{e2e_appt_date}} {{e2e_appt_time}}","baseline":null}}}

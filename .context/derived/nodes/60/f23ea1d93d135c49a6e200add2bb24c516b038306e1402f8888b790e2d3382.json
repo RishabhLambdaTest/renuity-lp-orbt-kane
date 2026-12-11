@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The selected map offers a zoom-in control.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"zoom-in control on the selected map"}}}

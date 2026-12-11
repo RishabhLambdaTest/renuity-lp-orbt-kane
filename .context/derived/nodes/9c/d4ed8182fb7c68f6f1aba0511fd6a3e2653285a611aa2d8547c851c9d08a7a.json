@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Appt Time selector offers half-hour slots starting at 7am.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"available Appt Time slots begin at 7am and subsequent slots are spaced by half an hour"}}}

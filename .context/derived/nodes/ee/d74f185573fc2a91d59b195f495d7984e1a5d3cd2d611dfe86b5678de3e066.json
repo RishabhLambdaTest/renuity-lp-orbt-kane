@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Each Security page reached from the menu in this use case loads with HTTP status 200 for the signed-in automation test user.","kind":"absolute","risk":"low","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":200}}}

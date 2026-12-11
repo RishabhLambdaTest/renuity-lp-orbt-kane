@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The cold-call results Sort By selector offers Last Name, First Name, Address, and City.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Last Name, First Name, Address, and City options in the cold-call results Sort By selector"}}}

@@ -1,0 +1,9 @@
+anchor: ac-46
+combinatorial:
+  reason: 'from user-reach-only risk; effective strength=1 (degraded from 2: only one input), yielding Last Name, First Name, Address, City. Sorting direction is not specified, so ordering may be monotone either way. No number of rows or explicit sort direction was invented. Ranked third under max_pairs=3.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: inferred'
+profile_family: unspecified
+surface_state: absent
+technique: 'Search/list sorting profile: equivalent field choices share one ordering outcome and stay parameterized. covering_array strength=2 from user-reach-only risk; effective strength=1 (degraded from 2: only one input), yielding Last Name, First Name, Address, City. Sorting direction is not specified, so ordering may be monotone either way. No number of rows or explicit sort direction was invented. Ranked third under max_pairs=3.'

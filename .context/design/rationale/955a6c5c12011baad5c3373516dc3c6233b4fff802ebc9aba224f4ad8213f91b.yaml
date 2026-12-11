@@ -1,0 +1,9 @@
+anchor: ac-73
+combinatorial:
+  reason: 'State/flow and equivalence partitioning: four other numbered dashboard options are parameter variants for chart loading; Gallery and Slideshow are selector choices but the source does not say they are chart dashboards. Covering array risk strength 3 (signed-in context), degraded to effective strength 1 for a single dashboard input; tool enumerated four. No documented invalid choice, bounds, or negative outcome. Three pairs estimated, ceiling three.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State/flow and equivalence partitioning: four other numbered dashboard options are parameter variants for chart loading; Gallery and Slideshow are selector choices but the source does not say they are chart dashboards. Covering array risk strength 3 (signed-in context), degraded to effective strength 1 for a single dashboard input; tool enumerated four. No documented invalid choice, bounds, or negative outcome. Three pairs estimated, ceiling three.'

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing a Contact Detail tab does not leave the Contact Detail page.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"same Contact Detail page as before selecting the tab"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Forward Look shows a grid of time slots against the next 13 days.","kind":"count","risk":"med","derived":true,"expected_answer":{"kind":"count","operator":"equals","operand":13,"unit":"days"}}}

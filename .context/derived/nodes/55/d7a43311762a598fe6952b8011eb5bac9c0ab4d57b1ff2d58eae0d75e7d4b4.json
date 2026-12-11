@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The ORBT review does not open the Capacity page.","kind":"forbidden-presence","risk":"high","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"Capacity page opened during availability review","baseline":null}}}

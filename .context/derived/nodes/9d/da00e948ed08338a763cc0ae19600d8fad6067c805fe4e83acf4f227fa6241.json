@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Personal Calendar month grid has day columns SUN through SAT.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"SUN, MON, TUE, WED, THU, FRI, SAT day columns appear on the Personal Calendar month grid","baseline":null}}}

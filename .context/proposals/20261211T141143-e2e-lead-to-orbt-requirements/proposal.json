@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "read_basis": "sha256:99dcfa9057b9f47b144414e749497b65e20dcf3c4d8676a0bb6fef5539f34ef9",
+  "source": {
+    "source_id": "e2e-lead-to-orbt-requirements",
+    "source_cid": "sha256:cdf4360c0984915e8af377d11ab077bece4df603b6050689a706a4a7fe021449"
+  },
+  "use_cases": [
+    {
+      "temp_ref": "n1",
+      "title": "Sign in to LeadPerfection",
+      "description": "The observed automation user signs in to the LeadPerfection site for the division under test by choosing Continue with Microsoft, entering {{login_user}} and {{login_password}}, and answering No to Stay signed in? to gain access to its operational pages.",
+      "summary": "Access LeadPerfection with Microsoft sign-in.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables authenticated access to LeadPerfection operational pages.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L5-L5",
+        "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+      },
+      "criteria": [
+        {
+          "text": "LeadPerfection sign-in uses Continue with Microsoft, configured credentials, and No to Stay signed in?.",
+          "cite": {
+            "anchor": "L5-L5",
+            "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+          }
+        }
+      ],
+      "depends_on_hint": [],
+      "matches_existing": {
+        "cid": "sha256:4f2ac8e3535d1487fd8d0cba7196e8155ba44777f0609ad6a9d99d5494a3452d",
+        "reason": "Same LeadPerfection Microsoft sign-in goal for the same observed user; variable division URL does not change its established access behavior."
+      }
+    },
+    {
+      "temp_ref": "n2",
+      "title": "Sign in to ORBT",
+      "description": "The observed automation user signs in to ORBT using {{login_user}} and {{login_password}} and answers No to Stay signed in? to reach the Slot Availability site, without applying LeadPerfection's Continue with Microsoft action to ORBT.",
+      "summary": "Access ORBT availability using configured credentials.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables authenticated review of appointment availability.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L5-L5",
+        "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+      },
+      "criteria": [
+        {
+          "text": "ORBT uses configured credentials and No to Stay signed in?; Continue with Microsoft applies to LeadPerfection only.",
+          "cite": {
+            "anchor": "L5-L5",
+            "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+          }
+        }
+      ],
+      "depends_on_hint": [],
+      "matches_existing": {
+        "cid": "sha256:327bd4dfdc5668c6fcc2dc8f091c5172b4d9a3586f869f545697d760bb9d6008",
+        "reason": "Same ORBT sign-in goal and credentials as the existing use-case; the site URL becoming a variable does not move the access promise."
+      }
+    },
+    {
+      "temp_ref": "n3",
+      "title": "Create a lead with a set appointment for an existing prospect",
+      "description": "The observed automation user opens an existing prospect's Contact Detail record under the division's LeadPerfection URL, accepts the Yes/No within-90-days duplicate-lead prompt with Yes before the appointment window opens, supplies Product, Qty, Sales Rep, required Source and Sub-Source, appointment date and time and Set status, and selects {{e2e_lead_market}} through Transfer as the final pre-save field action because later changes may reset Market to the home market; saving through the LEAD INFO checkmark requires no second confirmation and leaves the date and time in appointment history and the product, Set, date/time and transferred market in the lead row, while the No outcome is unspecified.",
+      "summary": "Add and verify a set appointment lead on an existing prospect.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Captures an additional sales opportunity and scheduled visit for an existing prospect.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L12-L14",
+        "quote": "Choosing Yes adds one new row to the LEAD / APPOINTMENT INFO table and opens the \"LEAD / APPOINTMENT\" window for that prospect."
+      },
+      "cites": [
+        {
+          "anchor": "L12-L14",
+          "quote": "Choosing Yes adds one new row to the LEAD / APPOINTMENT INFO table and opens the \"LEAD / APPOINTMENT\" window for that prospect."
+        },
+        {
+          "anchor": "L16-L16",
+          "quote": "For this flow the tester clicks Transfer and picks the market whose code is {{e2e_lead_market}} as the last action before saving, after all other fields are filled; a market picked earlier can be reset to the home market by later field changes."
+        },
+        {
+          "anchor": "L18-L19",
+          "quote": "After saving, the APPOINTMENT HISTORY table in the window shows a row with the appointment date and time, and the lead row in the LEAD / APPOINTMENT INFO table shows the product, \"Set\", the appointment date and time and, in the MARKET column, {{e2e_lead_market}}."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "Contact Detail identifies {{e2e_prospect_id}} and shows its LEAD / APPOINTMENT INFO table.",
+          "cite": {
+            "anchor": "L11-L11",
+            "quote": "The Contact Detail page for a prospect opens at /LeadDetail.html?CustID={{e2e_prospect_id}} and shows \"Prospect ID: {{e2e_prospect_id}}\" and a \"LEAD / APPOINTMENT INFO\" table."
+          }
+        },
+        {
+          "text": "For an existing lead within 90 days, creating another prompts Yes and No before the window; Yes adds one row and opens the window; the No outcome is not specified.",
+          "cite": {
+            "anchor": "L12-L14",
+            "quote": "Clicking the plus icon titled \"Create New Lead\" on a prospect that already has a lead within 90 days shows the prompt \"A lead already exists within the past 90 days. Are you sure you want to create another new lead?\" with Yes and No."
+          }
+        },
+        {
+          "text": "The duplicate-lead prompt is the sole confirmation; saving the appointment has no further Yes or confirmation.",
+          "cite": {
+            "anchor": "L13-L13",
+            "quote": "It is the only confirmation in this flow: no confirmation or Yes button appears after the appointment is saved."
+          }
+        },
+        {
+          "text": "Fields include Product, Qty, Sales Rep, Source, Sub-Source and appointment date/time; quick times are 10:00am, 2:00pm, 6:00pm and 7:00pm; statuses are Data, Set, Verified, Confirmed and Other; Market defaults to home and Transfer unlocks all markets.",
+          "cite": {
+            "anchor": "L15-L16",
+            "quote": "The window has Product, Qty, Sales Rep, Source, Sub-Source, Appointment Dt (a date box and a time list), quick time links 10:00am, 2:00pm, 6:00pm and 7:00pm, and status options Data, Set, Verified, Confirmed and Other."
+          }
+        },
+        {
+          "text": "Transfer to {{e2e_lead_market}} as the last field action before saving because subsequent field changes can reset Market to home.",
+          "cite": {
+            "anchor": "L16-L16",
+            "quote": "For this flow the tester clicks Transfer and picks the market whose code is {{e2e_lead_market}} as the last action before saving, after all other fields are filled; a market picked earlier can be reset to the home market by later field changes."
+          }
+        },
+        {
+          "text": "Source and Sub-Source are mandatory; saving with both empty highlights them and does not save.",
+          "cite": {
+            "anchor": "L17-L17",
+            "quote": "Source and Sub-Source are required. Clicking the blue checkmark \"Save Info\" icon in the LEAD INFO panel header with them empty highlights both fields and does not save the appointment."
+          }
+        },
+        {
+          "text": "Saving configured Product, Qty, Sales Rep, Source, Sub-Source, date, time and Set uses the blue Save Info checkmark in the LEAD INFO panel header, not the window title bar.",
+          "cite": {
+            "anchor": "L18-L18",
+            "quote": "The save button is the round blue checkmark icon titled \"Save Info\" in the header of the LEAD INFO panel inside the window; it has no text label, and it is not in the window title bar."
+          }
+        },
+        {
+          "text": "After saving, history shows the appointment date/time, and the lead row shows product, Set, date/time and {{e2e_lead_market}}.",
+          "cite": {
+            "anchor": "L19-L19",
+            "quote": "After saving, the APPOINTMENT HISTORY table in the window shows a row with the appointment date and time, and the lead row in the LEAD / APPOINTMENT INFO table shows the product, \"Set\", the appointment date and time and, in the MARKET column, {{e2e_lead_market}}."
+          }
+        }
+      ],
+      "depends_on_hint": [],
+      "matches_existing": {
+        "cid": "sha256:0c9e9cc1f82961a4996d3638882571ba143fa87f6056bc340d3c74782059e86a",
+        "reason": "The existing use-case already captures the duplicate prompt, market transfer as the last field action, mandatory sources, Set appointment, and saved history; the division-specific URL is parameterized without changing this goal."
+      }
+    },
+    {
+      "temp_ref": "n4",
+      "title": "Review ORBT slot availability after scheduling appointments",
+      "description": "The observed automation user reviews read-only ORBT Slot Availability for configured division {{e2e_orbt_division}}, its market {{e2e_orbt_market}}, day and time slot, reading an Updated time, four daily slots and numeric openings or Full, Over capacity or No advisor; after a LeadPerfection Set appointment is saved with Transfer to {{e2e_lead_market}} last and its appointment-history date/time is observed, the user inspects availability in the lead's transferred market using the specified appointment-time-to-slot mapping and waits at least three minutes for {{e2e_orbt_expected_state}}, then repeats the appointment for the same rep, date and time and checks Over capacity after another three minutes, without treating the LeadPerfection procedure or visits to Capacity and Access as availability assertions.",
+      "summary": "Monitor read-only ORBT capacity and its response to appointments.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Makes appointment-driven availability and over-capacity visible for scheduling decisions.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L23-L27",
+        "quote": "The division button and market to inspect are the ones the lead belongs to: division {{e2e_orbt_division}}, market {{e2e_orbt_market}}."
+      },
+      "cites": [
+        {
+          "anchor": "L23-L27",
+          "quote": "The division button and market to inspect are the ones the lead belongs to: division {{e2e_orbt_division}}, market {{e2e_orbt_market}}."
+        },
+        {
+          "anchor": "L32-L32",
+          "quote": "Availability is counted in the lead's market, so the ORBT market to inspect is the one the lead was transferred to."
+        },
+        {
+          "anchor": "L36-L37",
+          "quote": "After a second appointment is saved for the same sales rep, date and time and at least 3 minutes have passed, the same ORBT slot shows \"Over capacity\"."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "The Slot Availability page displays an Updated time and says it refreshes every 2 min.",
+          "cite": {
+            "anchor": "L25-L25",
+            "quote": "The page is titled \"Slot Availability\" and shows \"Updated <time> · refreshes every 2 min\"."
+          }
+        },
+        {
+          "text": "Division buttons are Mad City, West, East, Northeast, HomeOrg and Statewide; configured division {{e2e_orbt_division}} lists its markets including {{e2e_orbt_market}}.",
+          "cite": {
+            "anchor": "L26-L26",
+            "quote": "Division buttons are Mad City, West, East, Northeast, HomeOrg and Statewide. Division {{e2e_orbt_division}} lists its markets, including {{e2e_orbt_market}}."
+          }
+        },
+        {
+          "text": "Each market has days and slots 7am, 12pm, 3pm and 6pm; each slot shows numeric openings, Full, Over capacity or No advisor.",
+          "cite": {
+            "anchor": "L27-L27",
+            "quote": "Each market shows days, and each day shows four slots: 7am, 12pm, 3pm and 6pm. Each slot shows one state: a number of openings, \"Full\", \"Over capacity\" or \"No advisor\"."
+          }
+        },
+        {
+          "text": "LeadPerfection actions including Transfer are procedure rather than assertions; the only pre-ORBT check is the appointment-history row's date/time, and a second appointment repeats from Create New Lead.",
+          "cite": {
+            "anchor": "L34-L34",
+            "quote": "The only check before moving to ORBT is that the APPOINTMENT HISTORY table in the window shows a row with the appointment date and time (shown in the form 12/14/26 10:00am). Do not assert that the whole sequence happened. A second appointment repeats the same procedure from the plus icon."
+          }
+        },
+        {
+          "text": "Appointment-time mapping: 7am holds 00:00 to before 12:00; 12pm holds 12:00 to before 15:00; 3pm holds 15:00 to before 18:00; 6pm holds 18:00 to before 00:00; availability is counted in the transferred market.",
+          "cite": {
+            "anchor": "L32-L32",
+            "quote": "ORBT slot 7am (Morning) holds appointments from 00:00 to before 12:00; 12pm (Afternoon) holds 12:00 to before 15:00; 3pm (Late Afternoon) holds 15:00 to before 18:00; 6pm (Evening) holds 18:00 to before 00:00."
+          }
+        },
+        {
+          "text": "At least 3 minutes after the first saved appointment, the configured ORBT market/day/slot shows {{e2e_orbt_expected_state}}.",
+          "cite": {
+            "anchor": "L36-L36",
+            "quote": "After an appointment is saved in LeadPerfection (Feature 1) and at least 3 minutes have passed, the ORBT Availability page shows, for market {{e2e_orbt_market}}, day {{e2e_orbt_day}}, slot {{e2e_orbt_slot}}, the state {{e2e_orbt_expected_state}}."
+          }
+        },
+        {
+          "text": "At least 3 minutes after a second appointment for the same sales rep, date and time, the same ORBT slot shows Over capacity.",
+          "cite": {
+            "anchor": "L37-L37",
+            "quote": "After a second appointment is saved for the same sales rep, date and time and at least 3 minutes have passed, the same ORBT slot shows \"Over capacity\"."
+          }
+        }
+      ],
+      "depends_on_hint": [],
+      "matches_existing": {
+        "cid": "sha256:cab1a64385d8e4b31ca5c1443203adcd0af1e05a4d0dd188d9639399544d0cdb",
+        "reason": "Same read-only availability and appointment-propagation goal, but division/market selection is now parameterized for the lead's division rather than specifically Mad City."
+      },
+      "changed": true,
+      "updated": {
+        "description": "The observed user reviews the read-only ORBT Slot Availability page by configured division {{e2e_orbt_division}}, market {{e2e_orbt_market}}, day and slot, including numeric openings or Full, Over capacity or No advisor; LeadPerfection prospect opening, duplicate prompt acceptance, field entry, Set selection and Save Info are individual procedure actions, not a sequence to assert. After all other appointment fields are filled, the user transfers Market to {{e2e_lead_market}} as the last action before saving and confirms it remains selected, since later field changes can reset Market to home; the only pre-ORBT check is that the appointment-history row shows the appointment date and time. The user inspects the lead's transferred market and maps appointment time to ORBT slots: 7am for 00:00 to before 12:00, 12pm for 12:00 to before 15:00, 3pm for 15:00 to before 18:00, and 6pm for 18:00 to before 00:00; after at least three minutes the configured market/day/slot shows {{e2e_orbt_expected_state}}. A second appointment repeats the procedure from Create New Lead for the same sales rep, date and time, and the same ORBT slot shows Over capacity after at least three minutes. Staying on Availability without opening or changing Capacity or Access is tester procedure, not an availability assertion.",
+        "criteria": [
+          {
+            "op": "keep",
+            "ref": "c1",
+            "text": "The Slot Availability page displays an Updated time and says it refreshes every 2 min."
+          },
+          {
+            "op": "remove",
+            "ref": "c2",
+            "text": "Available divisions are Mad City, West, East, Northeast, HomeOrg and Statewide; Mad City includes {{e2e_orbt_market}}.",
+            "reason": "The market is now listed under configured division {{e2e_orbt_division}}, not necessarily Mad City."
+          },
+          {
+            "op": "set",
+            "text": "Available divisions are Mad City, West, East, Northeast, HomeOrg and Statewide; division {{e2e_orbt_division}} lists its markets including {{e2e_orbt_market}}.",
+            "cite": {
+              "anchor": "L26-L26",
+              "quote": "Division buttons are Mad City, West, East, Northeast, HomeOrg and Statewide. Division {{e2e_orbt_division}} lists its markets, including {{e2e_orbt_market}}."
+            }
+          },
+          {
+            "op": "keep",
+            "ref": "c3",
+            "text": "Every market shows days with slots 7am, 12pm, 3pm and 6pm; each slot shows a number of openings, Full, Over capacity or No advisor."
+          },
+          {
+            "op": "keep",
+            "ref": "c4",
+            "text": "LeadPerfection actions including Transfer to {{e2e_lead_market}} are procedure, not assertions; the only pre-ORBT check is an appointment-history row with date and time; the second appointment repeats from Create New Lead."
+          },
+          {
+            "op": "keep",
+            "ref": "c5",
+            "text": "Appointment-time mapping: 7am holds 00:00 to before 12:00; 12pm holds 12:00 to before 15:00; 3pm holds 15:00 to before 18:00; 6pm holds 18:00 to before 00:00; inspect availability in the lead's transferred market."
+          },
+          {
+            "op": "keep",
+            "ref": "c6",
+            "text": "At least 3 minutes after the first saved appointment, the transferred ORBT market/day/appointment-mapped slot shows {{e2e_orbt_expected_state}}."
+          },
+          {
+            "op": "keep",
+            "ref": "c7",
+            "text": "At least 3 minutes after a second appointment for the same sales rep, date and time, the same ORBT slot shows Over capacity."
+          }
+        ]
+      },
+      "change_note": "ORBT market listing changed from Mad City specifically to the configured division {{e2e_orbt_division}}."
+    },
+    {
+      "temp_ref": "n5",
+      "title": "Review an assigned appointment under its sales rep",
+      "description": "The observed automation user reviews the read-only LeadPerfection Sales > Assignment page for the saved Set appointment by selecting {{e2e_lead_market}} and {{e2e_appt_date}} and refreshing, then confirms {{e2e_sales_rep}} appears in Sales Rep / Assigned Appointments with an entry showing {{e2e_appt_time}} and Set while that appointment does not appear among Unassigned Appointments; the page organizes both sections by Morning, Afternoon, Late Afternoon and Evening, and this review does not move or reassign the appointment.",
+      "summary": "Verify the saved appointment appears under its assigned sales rep, not as unassigned.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Confirms that a scheduled sales appointment is visible to the assigned representative and not misclassified as unassigned.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L39-L41",
+        "quote": "The assigned appointment shows under its sales rep on Sales Assignment (LeadPerfection, read-only)"
+      },
+      "cites": [
+        {
+          "anchor": "L39-L41",
+          "quote": "The assigned appointment shows under its sales rep on Sales Assignment (LeadPerfection, read-only)"
+        },
+        {
+          "anchor": "L43-L47",
+          "quote": "That appointment is not listed in the \"Unassigned Appointments\" section."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "The Assignment page has Market and date selection, Refresh, and Assigned and Unassigned sections each with Morning, Afternoon, Late Afternoon and Evening columns.",
+          "cite": {
+            "anchor": "L41-L41",
+            "quote": "The page has a Market selector, a date box, a Refresh button, an \"Unassigned Appointments\" section and a \"Sales Rep / Assigned Appointments\" section, each with the columns Morning, Afternoon, Late Afternoon and Evening."
+          }
+        },
+        {
+          "text": "For the saved Set appointment, refreshing for {{e2e_lead_market}} and {{e2e_appt_date}} lists {{e2e_sales_rep}} under Sales Rep / Assigned Appointments.",
+          "cite": {
+            "anchor": "L43-L45",
+            "quote": "With Market set to {{e2e_lead_market}} and the date box set to {{e2e_appt_date}}, clicking Refresh lists {{e2e_sales_rep}} in the \"Sales Rep / Assigned Appointments\" section."
+          }
+        },
+        {
+          "text": "The sales rep's appointment entry shows {{e2e_appt_time}} and Set, and the same appointment is absent from Unassigned Appointments.",
+          "cite": {
+            "anchor": "L46-L47",
+            "quote": "The row for {{e2e_sales_rep}} shows an appointment entry with the time {{e2e_appt_time}} and the status Set.\n- That appointment is not listed in the \"Unassigned Appointments\" section."
+          }
+        }
+      ],
+      "depends_on_hint": [
+        "n3"
+      ]
+    }
+  ]
+}

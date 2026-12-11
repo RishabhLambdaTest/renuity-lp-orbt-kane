@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The cold-call results expose paging controls.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"paging controls on cold-call results"}}}

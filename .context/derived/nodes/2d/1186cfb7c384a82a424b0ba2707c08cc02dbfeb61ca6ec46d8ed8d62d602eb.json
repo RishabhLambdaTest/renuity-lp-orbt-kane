@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"A saved contract value remains visible for the same job after reloading Job Detail.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"the contract value entered and saved for the selected job"}}}

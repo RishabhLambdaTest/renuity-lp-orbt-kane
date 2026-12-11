@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Market in the LEAD / APPOINTMENT window cannot be edited.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"Market control is read-only","baseline":null}}}

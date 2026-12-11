@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The duplicate-lead prompt appears before the LEAD / APPOINTMENT window opens.","kind":"forbidden-presence","risk":"high","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"LEAD / APPOINTMENT window while the duplicate-lead prompt is awaiting a response","baseline":null}}}

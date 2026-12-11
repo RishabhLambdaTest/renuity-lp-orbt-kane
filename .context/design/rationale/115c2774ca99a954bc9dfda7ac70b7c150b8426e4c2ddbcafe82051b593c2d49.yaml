@@ -1,0 +1,9 @@
+anchor: ac-8
+combinatorial:
+  reason: 'Observed state-flow and authentication partition: signing in is setup and Log Out is the action; the login page is the supported outcome. Risk-judged covering strength 3 for auth, degraded to 2 across authentication state and navigation; the covered combination is signed-in plus header Log Out. Existing Microsoft sign-in path is setup context, not a duplicate sign-out scenario. No ordered bound for BVA; form validation, API, CRUD, notification, i18n, a11y, layout and expiry are outside this promise. Estimate 2 pairs under ceiling 3.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Observed state-flow and authentication partition: signing in is setup and Log Out is the action; the login page is the supported outcome. Risk-judged covering strength 3 for auth, degraded to 2 across authentication state and navigation; the covered combination is signed-in plus header Log Out. Existing Microsoft sign-in path is setup context, not a duplicate sign-out scenario. No ordered bound for BVA; form validation, API, CRUD, notification, i18n, a11y, layout and expiry are outside this promise. Estimate 2 pairs under ceiling 3.'

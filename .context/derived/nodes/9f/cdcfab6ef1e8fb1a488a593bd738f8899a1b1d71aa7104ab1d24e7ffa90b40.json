@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Source selector includes each documented source choice.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"BJs, Canvass, Home Show, Malls in Source"}}}

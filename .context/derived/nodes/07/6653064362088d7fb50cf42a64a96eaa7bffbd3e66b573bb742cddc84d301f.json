@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Start page shows a Feeds panel.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Feeds panel on Start","baseline":null}}}

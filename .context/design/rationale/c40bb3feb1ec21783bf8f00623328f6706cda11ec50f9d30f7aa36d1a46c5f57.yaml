@@ -1,0 +1,9 @@
+anchor: ac-138
+combinatorial:
+  reason: (money/data-loss), degraded to 1 for the single generation action. Budget ceiling=3 of 4 candidates.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State transition and CRUD apply to identifier assignment. EQP: eligible mutable job; no documented error, duplicate-click/idempotency or number range outcome to assert. Risk gate strength=3 (money/data-loss), degraded to 1 for the single generation action. Budget ceiling=3 of 4 candidates.'

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Sales Schedule grid has exactly seven day columns beginning on the selected date.","kind":"count","risk":"high","derived":true,"expected_answer":{"operator":"equals","operand":7}}}

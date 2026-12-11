@@ -1,0 +1,9 @@
+anchor: ac-166
+combinatorial:
+  reason: because the shared Access boundary is auth-sensitive (otherwise 2); no independent input classes are being combined, so no covering-array call applies. No numeric input bounds support BVA; auth-gate, API, concurrency, idempotency, i18n, a11y, responsiveness, pagination, empty-state, overflow, persistence, currency, media and notifications add no sourced outcome. Three candidates fit max_pairs=3.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Equivalence partitioning and read-only state/flow: all named divisions, each displayed market/day and the four daily slots are covered by universal display checks, not fabricated specific market/day fixtures. Negative navigation is exercised as a forbidden-presence oracle on this path; no sourced invalid-input or result-set exclusion semantics justify a separate negative journey. Risk-judged covering strength=3 because the shared Access boundary is auth-sensitive (otherwise 2); no independent input classes are being combined, so no covering-array call applies. No numeric input bounds support BVA; auth-gate, API, concurrency, idempotency, i18n, a11y, responsiveness, pagination, empty-state, overflow, persistence, currency, media and notifications add no sourced outcome. Three candidates fit max_pairs=3.'

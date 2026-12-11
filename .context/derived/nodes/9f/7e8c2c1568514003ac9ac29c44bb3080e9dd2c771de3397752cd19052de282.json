@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The cold-call Search panel exposes inputs labeled Phone, Last Name, and ID #.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Phone, Last Name, and ID # input boxes in the cold-call Search panel"}}}

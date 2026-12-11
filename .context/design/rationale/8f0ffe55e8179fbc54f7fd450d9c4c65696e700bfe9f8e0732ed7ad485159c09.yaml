@@ -1,0 +1,9 @@
+anchor: ac-102
+combinatorial:
+  reason: for data-loss, degraded to 2 for two inputs by covering_array (16 product×source pairs); one write case is retained instead of asserting unspecified combination semantics. No numerical input range is documented for BVA. Auth is a setup prerequisite, not a role-permission claim; API-contract, concurrency, retry, localization, pagination, temporal, file, currency, overflow, notification and performance promises lack evidence.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: inferred'
+profile_family: unspecified
+surface_state: absent
+technique: CRUD and state-flow apply to the stated lead creation, but no edit/delete or multi-step wizard is promised. EQP product/source choices are read-only option membership; risk-judged strength=3 for data-loss, degraded to 2 for two inputs by covering_array (16 product×source pairs); one write case is retained instead of asserting unspecified combination semantics. No numerical input range is documented for BVA. Auth is a setup prerequisite, not a role-permission claim; API-contract, concurrency, retry, localization, pagination, temporal, file, currency, overflow, notification and performance promises lack evidence.

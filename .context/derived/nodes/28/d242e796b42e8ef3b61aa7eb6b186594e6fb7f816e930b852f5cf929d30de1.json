@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Security > Import Setup displays a Test button.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Test button on Import Setup"}}}

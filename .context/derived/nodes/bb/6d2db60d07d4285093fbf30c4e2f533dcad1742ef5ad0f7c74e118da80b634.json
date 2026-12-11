@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Contact Detail shows the selected prospect's name.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"selected prospect's name"}}}

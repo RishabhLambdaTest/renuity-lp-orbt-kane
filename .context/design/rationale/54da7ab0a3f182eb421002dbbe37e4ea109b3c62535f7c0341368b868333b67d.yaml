@@ -1,0 +1,9 @@
+anchor: ac-194
+combinatorial:
+  reason: (user-reach only), effective_t=2 for fixed market × date, one supplied combination. State-flow read-after-save requires sc-61. The section may include other appointments, so do not assert empty. Remaining technique families do not have sourced alternate behavior or thresholds as explained for s1; no ceiling; 2 candidates.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Negative/result-set exclusion: known saved assigned appointment is the known nonmatching item for Unassigned Appointments, not an invented invalid appointment. EQP and covering_array strength=2 (user-reach only), effective_t=2 for fixed market × date, one supplied combination. State-flow read-after-save requires sc-61. The section may include other appointments, so do not assert empty. Remaining technique families do not have sourced alternate behavior or thresholds as explained for s1; no ceiling; 2 candidates.'

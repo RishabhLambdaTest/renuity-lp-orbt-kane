@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Creating a new lead on a prospect with a lead within 90 days displays the specified duplicate-lead prompt.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"A lead already exists within the past 90 days. Are you sure you want to create another new lead?","baseline":null}}}

@@ -1,0 +1,9 @@
+anchor: ac-191
+combinatorial:
+  reason: '(user-reach, no money/auth/data-loss), effective_t=2 for market × date: one supplied combination; no unsourced alternative outcomes. State-flow and CRUD read-after-save apply with prerequisite sc-61. Negative classification is separate s2. Web form selectors are inspection, not entry validation. No numeric/date range was specified for BVA or overflow; invalid selectors, auth gates, API, concurrency, idempotency, i18n, a11y, responsiveness, empty-state, persistence, temporal deadline, pagination, notification and perf lack promised outcomes. No ceiling; 2 candidates.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'EQP: one sourced saved-Set fixture for the specified market/date. covering_array strength=2 (user-reach, no money/auth/data-loss), effective_t=2 for market × date: one supplied combination; no unsourced alternative outcomes. State-flow and CRUD read-after-save apply with prerequisite sc-61. Negative classification is separate s2. Web form selectors are inspection, not entry validation. No numeric/date range was specified for BVA or overflow; invalid selectors, auth gates, API, concurrency, idempotency, i18n, a11y, responsiveness, empty-state, persistence, temporal deadline, pagination, notification and perf lack promised outcomes. No ceiling; 2 candidates.'

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Neither Security page reached from the menu in this use case returns the signed-in automation test user to the login page.","kind":"forbidden-presence","risk":"low","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"login page after navigating to the Security page"}}}

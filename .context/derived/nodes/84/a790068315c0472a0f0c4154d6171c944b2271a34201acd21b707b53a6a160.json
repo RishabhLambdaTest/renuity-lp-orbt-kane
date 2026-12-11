@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The appointment entry under {{e2e_sales_rep}} shows {{e2e_appt_time}}.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"{{e2e_appt_time}}","baseline":null}}}

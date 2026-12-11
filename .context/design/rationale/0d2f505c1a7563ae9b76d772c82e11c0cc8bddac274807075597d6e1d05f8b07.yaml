@@ -1,0 +1,9 @@
+anchor: ac-122
+combinatorial:
+  reason: ', not applicable to a single display path. Three-pair ceiling applied; no record fixture assumed.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Equivalence partitioning: observed Assignment read-only page. Negative/validation, auth, CRUD, idempotency, temporal, pagination, a11y, responsiveness and range BVA not asserted without page-specific rules. No constrained multiple inputs: risk-judged covering strength=2, not applicable to a single display path. Three-pair ceiling applied; no record fixture assumed.'

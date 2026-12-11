@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The LEAD / APPOINTMENT window contains the specified appointment input controls.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Product, Qty, Sales Rep, Source, Sub-Source, Appointment Dt date box and time list","baseline":null}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Product selector includes each documented product choice.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Bath, KitCF, KitRef, PatioDr in Product"}}}

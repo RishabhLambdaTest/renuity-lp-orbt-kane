@@ -1,0 +1,9 @@
+anchor: ac-183
+combinatorial:
+  reason: ', degraded to 1 with a single varied time input; no independent cross-input covering array applies. No ceiling; the three existing journeys remain.'
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Replaces sc-60 solely for the changed last-action Transfer procedure; state/flow, CRUD observation, equivalence partitioning of the four appointment-time mappings and temporal capacity edge apply. The same existing fixture time is used twice; no additional boundary fixture or negative-input outcome is sourced. Data-loss risk requests strength=3, degraded to 1 with a single varied time input; no independent cross-input covering array applies. No ceiling; the three existing journeys remain.

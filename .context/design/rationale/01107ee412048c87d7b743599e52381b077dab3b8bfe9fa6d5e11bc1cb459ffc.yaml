@@ -1,0 +1,9 @@
+anchor: ac-54
+combinatorial:
+  reason: because only user-reach applies, effective strength=1 (degraded from 2 for one input). State/flow applies to the unconfirmed market reload; numeric 13 is an expected output count, not a bounded input, so BVA and overflow do not apply. Negative nonmatching market content cannot be established without a known fixture; no claim is made about particular slots. Auth, CRUD, API, concurrency, idempotency, i18n, a11y, responsiveness, empty-state, persistence, temporal, currency, pagination, media, notification and perf have no specific grounded outcome for this journey. Candidate estimate five, explicit ceiling three.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'EQP: initial and different available Market are one-input equivalence classes; covering_array requested strength=2 because only user-reach applies, effective strength=1 (degraded from 2 for one input). State/flow applies to the unconfirmed market reload; numeric 13 is an expected output count, not a bounded input, so BVA and overflow do not apply. Negative nonmatching market content cannot be established without a known fixture; no claim is made about particular slots. Auth, CRUD, API, concurrency, idempotency, i18n, a11y, responsiveness, empty-state, persistence, temporal, currency, pagination, media, notification and perf have no specific grounded outcome for this journey. Candidate estimate five, explicit ceiling three.'

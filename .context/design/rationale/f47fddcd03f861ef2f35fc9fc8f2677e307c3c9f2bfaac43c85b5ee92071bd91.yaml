@@ -1,0 +1,9 @@
+anchor: ac-80
+combinatorial:
+  reason: enumeration, bounded by the pair ceiling. No unsupported failure or negative behavior is asserted.
+  strength: 1
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State-flow and EQP: LIST is a separate outcome from WEEK, not an equivalent-input parameter. BVA: no bound. Strength=2 from user-reach-only risk; one choice input degrades to strength=1 enumeration, bounded by the pair ceiling. No unsupported failure or negative behavior is asserted.'

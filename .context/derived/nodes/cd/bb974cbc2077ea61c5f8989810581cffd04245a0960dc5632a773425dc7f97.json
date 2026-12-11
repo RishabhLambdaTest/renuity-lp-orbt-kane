@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing Yes on the duplicate-lead prompt adds exactly one lead row to LEAD / APPOINTMENT INFO.","kind":"delta","risk":"high","derived":true,"expected_answer":{"kind":"delta","operator":"changed-by","operand":1,"baseline":"lead row count before choosing Yes"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Changing the Forward Look Market reloads the grid for the newly selected market.","kind":"propagation","risk":"med","derived":true,"expected_answer":{"kind":"propagation","operator":"exists","operand":"Forward Look grid reload for the newly selected Market"}}}

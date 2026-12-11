@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Whenever the signed-out entry login page is shown, it offers a \"Continue with Microsoft\" link.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Continue with Microsoft link on the login page"}}}

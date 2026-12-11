@@ -1,0 +1,9 @@
+anchor: ac-168
+combinatorial:
+  reason: ; there are no specified independent varying input classes or bounds to feed a covering array or BVA. Negative/error, auth denial, concurrency, idempotency, API contract, i18n, a11y, responsiveness, empty-state, pagination, overflow, currency, file/media and notification have no distinct sourced outcome for this path. Three candidates fit max_pairs=3.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State/flow, CRUD and temporal: the sourced appointment save precedes the independently configured ORBT observation after at least 3 minutes. Data-loss risk requests strength=3; there are no specified independent varying input classes or bounds to feed a covering array or BVA. Negative/error, auth denial, concurrency, idempotency, API contract, i18n, a11y, responsiveness, empty-state, pagination, overflow, currency, file/media and notification have no distinct sourced outcome for this path. Three candidates fit max_pairs=3.'

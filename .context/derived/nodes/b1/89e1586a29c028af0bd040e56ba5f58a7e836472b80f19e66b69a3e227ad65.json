@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Appointment Overview displays Date, Time Slot, Requests, Confirmed, Verified, Set, Follow Up, Needed and Over columns.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Appointment Overview columns: Date, Time Slot, Requests, Confirmed, Verified, Set, Follow Up, Needed, Over"}}}

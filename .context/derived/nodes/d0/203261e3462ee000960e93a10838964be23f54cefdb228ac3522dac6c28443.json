@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"ORBT displays division buttons for Mad City, West, East, Northeast, HomeOrg and Statewide.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"division button in {Mad City, West, East, Northeast, HomeOrg, Statewide} is displayed","baseline":null}}}

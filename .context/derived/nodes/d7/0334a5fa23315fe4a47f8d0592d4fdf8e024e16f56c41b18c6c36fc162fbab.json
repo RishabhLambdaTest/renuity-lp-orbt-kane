@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Selecting a prospect result opens its Contact Detail page.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"CONTACT DETAIL page for the selected prospect"}}}

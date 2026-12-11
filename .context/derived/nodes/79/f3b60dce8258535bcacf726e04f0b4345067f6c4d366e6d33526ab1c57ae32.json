@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"On Installer Acknowledgements, the recorded acknowledgement columns are visible.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Resource, Market, Customer, Job Type, Appointment, Status column headings"}}}

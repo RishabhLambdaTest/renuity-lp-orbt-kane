@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Forward Look's legend contains Not Available, Available and Can Overbook.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Forward Look legend states: Not Available, Available, Can Overbook"}}}

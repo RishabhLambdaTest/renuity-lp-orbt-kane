@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Each displayed ORBT slot shows a number of openings, Full, Over capacity or No advisor.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"displayed slot shows one of {number of openings, Full, Over capacity, No advisor}","baseline":null}}}

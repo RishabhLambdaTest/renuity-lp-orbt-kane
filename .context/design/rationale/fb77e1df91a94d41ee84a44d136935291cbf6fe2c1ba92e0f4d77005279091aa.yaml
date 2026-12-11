@@ -1,0 +1,9 @@
+anchor: ac-11
+combinatorial:
+  reason: ', zero inputs). Five candidates exceeded max_pairs=3; this high-value overview was kept.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Equivalence partitioning: one signed-in dashboard read; no constrained numeric input or documented result value. Auth sign-in is a prerequisite, not a new gate test. State flow applies to other paths; BVA, CRUD, API, concurrency, idempotency, i18n, a11y assertions, responsiveness, empty-state, overflow, persistence, temporal, currency, pagination and file/media are not specified as dashboard behaviors. No combination inputs need a covering array (risk-judged strength=2, zero inputs). Five candidates exceeded max_pairs=3; this high-value overview was kept.'

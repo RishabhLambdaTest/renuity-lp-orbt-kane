@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After signing in to ORBT with the configured credentials and answering No to \"Stay signed in?\", the Slot Availability page is displayed.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Slot Availability page displayed","baseline":null}}}

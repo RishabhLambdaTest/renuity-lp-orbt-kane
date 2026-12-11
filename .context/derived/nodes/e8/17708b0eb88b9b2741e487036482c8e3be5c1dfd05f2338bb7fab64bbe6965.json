@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The opened Contact Detail page displays a LEAD / APPOINTMENT INFO table.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"LEAD / APPOINTMENT INFO table","baseline":null}}}

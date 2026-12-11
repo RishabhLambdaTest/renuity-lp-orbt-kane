@@ -1,0 +1,9 @@
+anchor: ac-139
+combinatorial:
+  reason: ', but there are no independent varying input classes, so no combinatorial array is applicable. BVA has no stated ordered limits; negative/error, auth-denial, persistence, API contract, concurrency, idempotency, i18n, a11y, responsiveness, empty-state, overflow, temporal, currency, pagination, file/media and notification checks have no specified outcome in this use-case. Budget maximum=3; 1 candidate fits without cuts.'
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State/flow and equivalence partitioning: the documented credential pair and No response form the one supported successful path. Auth risk requests covering-array strength=3, but there are no independent varying input classes, so no combinatorial array is applicable. BVA has no stated ordered limits; negative/error, auth-denial, persistence, API contract, concurrency, idempotency, i18n, a11y, responsiveness, empty-state, overflow, temporal, currency, pagination, file/media and notification checks have no specified outcome in this use-case. Budget maximum=3; 1 candidate fits without cuts.'

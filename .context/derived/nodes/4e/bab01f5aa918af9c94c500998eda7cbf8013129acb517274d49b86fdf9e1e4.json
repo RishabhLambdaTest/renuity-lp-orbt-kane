@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Report Generator Group selector offers Call Center, General, Letters, Marketing, Production, Sales, and Setup.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Group selector options Call Center, General, Letters, Marketing, Production, Sales, Setup"}}}

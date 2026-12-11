@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Contact Detail shows the heading \"CONTACT DETAIL\".","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"CONTACT DETAIL"}}}

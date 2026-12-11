@@ -1,0 +1,9 @@
+anchor: ac-9
+combinatorial:
+  reason: 'Auth-gate negative access and state-flow: direct /Start.html after Log Out is the source-backed security route, distinct from opening the initial entry URL while signed out (existing uc-1 path). Risk-judged strength 3 for auth; covering_array on authentication state and navigation degraded to 2 with two inputs, with four combinations returned; only signed-in Log Out and post-logout direct Start have specified outcomes. No BVA: no stated input bound. No unsupported timeout, invalid credentials, roles, API, concurrency, CRUD, localization, accessibility or performance promise. Estimate 2 pairs, ceiling 3: no cut.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Auth-gate negative access and state-flow: direct /Start.html after Log Out is the source-backed security route, distinct from opening the initial entry URL while signed out (existing uc-1 path). Risk-judged strength 3 for auth; covering_array on authentication state and navigation degraded to 2 with two inputs, with four combinations returned; only signed-in Log Out and post-logout direct Start have specified outcomes. No BVA: no stated input bound. No unsupported timeout, invalid credentials, roles, API, concurrency, CRUD, localization, accessibility or performance promise. Estimate 2 pairs, ceiling 3: no cut.'

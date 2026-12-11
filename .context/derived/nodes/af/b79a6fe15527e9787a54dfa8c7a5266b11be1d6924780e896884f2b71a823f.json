@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Appointment Detail displays Morning, Afternoon, Late Afternoon and Evening columns.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Appointment Detail columns: Morning, Afternoon, Late Afternoon, Evening"}}}

@@ -1,0 +1,9 @@
+anchor: ac-45
+combinatorial:
+  reason: user-reach only, degraded to 1 for one input. No documented invalid-query rules, length limits, or empty-state wording; BVA and invalid-input variants are not invented. Search/list profile applies; other technique families lack source-backed behavior. Ranked second under max_pairs=3.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: inferred'
+profile_family: unspecified
+surface_state: absent
+technique: Required negative membership case for a last-name result set; the source marks positive matching 'to confirm', so this tests the corresponding exclusion rather than guessing an empty-state message. strength=2 user-reach only, degraded to 1 for one input. No documented invalid-query rules, length limits, or empty-state wording; BVA and invalid-input variants are not invented. Search/list profile applies; other technique families lack source-backed behavior. Ranked second under max_pairs=3.

@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "source_id": "e2e-lead-to-orbt-requirements",
+  "backing_path": "/Users/rishabhsingh/Desktop/docs/renuity-requirements/e2e-lead-to-orbt-requirements.md",
+  "head_pin": "sha256:e9b1281f08b837cf43ed80dad5011f59dda6d8ebc86e1dbbab27b399f4d1ce83",
+  "created": "2026-12-11T08-23-59-437Z",
+  "skipped_arms": "this release plans changes only — blast-radius impact and drift meaning-checks are not measured, and REMOVE rows are never executed automatically",
+  "note": "suite untouched; graph updated",
+  "changeset": [
+    {
+      "kind": "MODIFY",
+      "ref": "uc-38",
+      "old_cid": "sha256:7c483f3e29cb518d40045102ada1ab4d458e4c551800d28b4c2eb25eef528bd7",
+      "new_cid": "sha256:08715dc0130e975af61e663640779ce633bebc91f5b52bfff14239a61b66cf86",
+      "summary": "updated: criteria, description"
+    },
+    {
+      "kind": "ADD",
+      "ref": "uc-38",
+      "cid": "sha256:08715dc0130e975af61e663640779ce633bebc91f5b52bfff14239a61b66cf86"
+    }
+  ],
+  "rows": [
+    {
+      "kind": "ADD",
+      "origin": "content-change",
+      "ref": "uc-38",
+      "reason": "new use-case extracted from e2e-lead-to-orbt-requirements",
+      "provenance": "extraction commit — DERIVES e2e-lead-to-orbt-requirements @ sha256:7eab039a5a31",
+      "action": "kane-cli design tests --use-case uc-38",
+      "applied": {
+        "at": "2026-12-11T08:25:25.867Z",
+        "outcome": "approved"
+      }
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-159",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-159"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-160",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-160"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-161",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-161"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-162",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-162"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-163",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-163"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-164",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-164"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-165",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-165"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-166",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-166"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "ac-167",
+      "reason": "stale (structural)",
+      "provenance": "scoped_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve ac-167"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "sc-51",
+      "reason": "stale (structural)",
+      "provenance": "belongs_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve sc-51"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "sc-54",
+      "reason": "stale (structural)",
+      "provenance": "belongs_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve sc-54"
+    },
+    {
+      "kind": "MODIFY",
+      "origin": "structural-stale",
+      "ref": "sc-55",
+      "reason": "stale (structural)",
+      "provenance": "belongs_to pin → uc-38 — target superseded",
+      "action": "kane-cli maintain evolve sc-55"
+    }
+  ]
+}

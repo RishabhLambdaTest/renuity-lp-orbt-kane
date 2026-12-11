@@ -1,0 +1,9 @@
+anchor: ac-17
+combinatorial:
+  reason: ', zero inputs); CRUD, API, concurrency, idempotency and other unrelated families are not supported here. Kept under max_pairs=3 for task navigation.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State-flow/equivalence partitioning: read the documented task-range options then follow a navigation link; this is a distinct destination outcome. Option choice does not have a stated filter-result oracle, so no imagined negative or BVA cases. No cross-input combinations (risk-judged strength=2, zero inputs); CRUD, API, concurrency, idempotency and other unrelated families are not supported here. Kept under max_pairs=3 for task navigation.'

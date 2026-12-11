@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing Home in the side menu opens the Start page.","kind":"absolute","risk":"low","derived":true,"expected_answer":{"kind":"absolute","operator":"contains","operand":"/Start.html"}}}

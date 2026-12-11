@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After saving a changed prospect name, address or phone, the changed field shows its saved value after reload.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"the value submitted for the edited contact field"}}}

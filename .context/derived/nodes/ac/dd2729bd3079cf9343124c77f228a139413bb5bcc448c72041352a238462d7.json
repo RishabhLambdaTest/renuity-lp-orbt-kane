@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing \"Continue with Microsoft\" opens a sign-in page on login.microsoftonline.com.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"login.microsoftonline.com"}}}

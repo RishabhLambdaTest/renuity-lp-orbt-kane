@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The ORBT Slot Availability page displays an Updated time.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Updated <time>","baseline":null}}}

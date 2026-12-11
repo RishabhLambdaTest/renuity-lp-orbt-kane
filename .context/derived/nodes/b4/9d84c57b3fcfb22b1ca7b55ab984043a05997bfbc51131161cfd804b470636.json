@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After Microsoft sign-in with the configured credentials and answering \"No\" to \"Stay signed in?\", the browser lands at /Start.html.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"/Start.html"}}}

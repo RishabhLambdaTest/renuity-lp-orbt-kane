@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"For the signed-in automation user, the Show side bar control opens the side menu.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"open side menu after using Show side bar"}}}

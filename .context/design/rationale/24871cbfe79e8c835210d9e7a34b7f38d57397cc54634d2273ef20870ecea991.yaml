@@ -1,0 +1,9 @@
+anchor: ac-31
+combinatorial:
+  reason: ; one input (Home) degrades to strength=1, straight enumeration. Authentication is setup, not a new gate claim.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: State-flow page→Home→Start is a distinct outcome; menu visibility is shared via invariant ACs. No source-backed negative Home behavior, bounds, accessible-state rule, locale variant or latency limit. Risk-judged covering strength=2; one input (Home) degrades to strength=1, straight enumeration. Authentication is setup, not a new gate claim.

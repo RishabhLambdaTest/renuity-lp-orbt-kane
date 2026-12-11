@@ -1,0 +1,9 @@
+anchor: ac-75
+combinatorial:
+  reason: 'EQP: opening the observed table is the documented read-only class. Search/list profile: inspect declared columns and selectors only; sorting, filtering effect, pagination correctness, empty state and negative invalid-input semantics are not stated for this page. BVA: no stated input bound. Strength=2 from user-reach-only risk, but no independent constrained inputs justify a covering array. Budget: four distinct journeys estimated; ceiling=3, this unique financial/status view retained.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'EQP: opening the observed table is the documented read-only class. Search/list profile: inspect declared columns and selectors only; sorting, filtering effect, pagination correctness, empty state and negative invalid-input semantics are not stated for this page. BVA: no stated input bound. Strength=2 from user-reach-only risk, but no independent constrained inputs justify a covering array. Budget: four distinct journeys estimated; ceiling=3, this unique financial/status view retained.'

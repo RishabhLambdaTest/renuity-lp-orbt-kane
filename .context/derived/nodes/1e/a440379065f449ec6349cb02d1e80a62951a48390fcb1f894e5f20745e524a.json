@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing a Report Generator Group populates the Name selector with selectable reports.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"selectable report in Name selector after choosing a Group"}}}

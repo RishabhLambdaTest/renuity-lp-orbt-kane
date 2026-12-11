@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"On Installer Acknowledgements, Sort By offers Resource and Appt Time.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Resource and Appt Time sort options"}}}

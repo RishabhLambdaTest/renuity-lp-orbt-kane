@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Whenever the signed-out entry login page is shown, it offers a \"Send Email Code\" button in the \"External contractor\" section.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Send Email Code button in the External contractor section on the login page"}}}

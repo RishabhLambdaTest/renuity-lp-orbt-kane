@@ -1,0 +1,9 @@
+anchor: ac-60
+combinatorial:
+  reason: degrades to 1 for the sole view input; EQP for the four displayed entry options; no numeric capacity bound is specified.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Observed list-view controls and headings, not a claim that changing a selection filters rows. Five candidates (4 happy, 1 negative), max_pairs=3; kept by budget_cut. Risk-judged strength=2 degrades to 1 for the sole view input; EQP for the four displayed entry options; no numeric capacity bound is specified.

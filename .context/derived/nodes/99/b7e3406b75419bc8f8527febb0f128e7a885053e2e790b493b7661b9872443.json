@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Assignment ANR shows # of Appointments, Miles Driven, Expected Value, and Efficiency summary figures.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"# of Appointments, Miles Driven, Expected Value, and Efficiency summary figures on Assignment ANR"}}}

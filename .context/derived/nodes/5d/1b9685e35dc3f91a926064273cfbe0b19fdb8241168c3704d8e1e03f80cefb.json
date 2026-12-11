@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Every job displayed after a Last Name search matches the searched last name.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"each displayed job's customer last name matches the searched Last Name"}}}

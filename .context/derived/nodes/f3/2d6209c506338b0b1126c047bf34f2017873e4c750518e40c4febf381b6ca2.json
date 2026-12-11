@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Each displayed market day has slots for 7am, 12pm, 3pm and 6pm.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"displayed market day has slots {7am, 12pm, 3pm, 6pm}","baseline":null}}}

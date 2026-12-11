@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"CanvassMaster Map View offers a From date box.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"From date box on CanvassMaster Map View"}}}

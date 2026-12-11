@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Saving with Source and Sub-Source empty adds no appointment history row.","kind":"delta","risk":"high","derived":true,"expected_answer":{"kind":"delta","operator":"changed-by","operand":0,"baseline":"appointment history row count before the invalid save"}}}

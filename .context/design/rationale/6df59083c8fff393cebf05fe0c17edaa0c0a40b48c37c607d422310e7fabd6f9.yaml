@@ -1,0 +1,9 @@
+anchor: ac-84
+combinatorial:
+  reason: because only user-reach applies; covering_array generated four current/changed combinations, but only both-changed is the documented action. No numeric date limits are documented, so BVA is inapplicable; no negative invalid-date result is specified. Three scenario/test pairs fit the explicit ceiling of 3.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: inferred'
+profile_family: unspecified
+surface_state: absent
+technique: 'State/flow and equivalence partitioning: changed From + changed To versus unchanged values. Pairwise strength=2 because only user-reach applies; covering_array generated four current/changed combinations, but only both-changed is the documented action. No numeric date limits are documented, so BVA is inapplicable; no negative invalid-date result is specified. Three scenario/test pairs fit the explicit ceiling of 3.'

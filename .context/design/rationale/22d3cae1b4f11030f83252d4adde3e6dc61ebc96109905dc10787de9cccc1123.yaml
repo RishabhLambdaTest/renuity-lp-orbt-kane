@@ -1,0 +1,9 @@
+anchor: ac-120
+combinatorial:
+  reason: ; no constrained cross-input classes. No invented negative, auth or persistence checks; three-pair ceiling applied.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Count and equivalence checks on the observed seven-day grid. Seven is expected output, not an input bound, so BVA not applicable; refreshed grid content is to confirm. Risk-judged strength=2; no constrained cross-input classes. No invented negative, auth or persistence checks; three-pair ceiling applied.

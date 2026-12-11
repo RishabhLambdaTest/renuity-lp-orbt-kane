@@ -1,0 +1,9 @@
+anchor: ac-15
+combinatorial:
+  reason: ', zero inputs); other technique families do not apply to this read-only tab interaction. Kept under max_pairs=3 for distinct feed behavior.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State-flow/equivalence partitioning: ACTIVITIES is a distinct outcome from SYSTEM, not a parameter variation. Negative record-exclusion semantics are not stated, so no invented absence check. No numeric boundaries or combinations (risk-judged strength=2, zero inputs); other technique families do not apply to this read-only tab interaction. Kept under max_pairs=3 for distinct feed behavior.'

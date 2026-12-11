@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Saving the appointment with the specified populated inputs and Set status creates an appointment history row for the selected date and time.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"APPOINTMENT HISTORY row matching {{e2e_appt_date}} and {{e2e_appt_time}}","baseline":null}}}

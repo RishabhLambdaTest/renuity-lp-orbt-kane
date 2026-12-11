@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The cold-call Search panel exposes a Clear link.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Clear link in the cold-call Search panel"}}}

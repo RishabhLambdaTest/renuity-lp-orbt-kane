@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Presentation offers Sales Rep, Appt Time, Dispo, and Status in its Sort By selector.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"Sales Rep, Appt Time, Dispo, and Status options in Presentation Sort By"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Security > Training displays the LeadPerfection Training heading.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"LeadPerfection Training heading on Security > Training"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing a report on Report Generator displays an available way to run it.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"way to run the selected report"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After Microsoft sign-in, the Start page header shows the signed-in user's name.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"signed-in user's name in the Start page header"}}}

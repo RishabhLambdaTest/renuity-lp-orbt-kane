@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The General tab's leads table displays columns Entry Date, Product, Dispo, Curr Appt, Market, Rank and Script.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Entry Date, Product, Dispo, Curr Appt, Market, Rank, Script column headers in the leads table"}}}

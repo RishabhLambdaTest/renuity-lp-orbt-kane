@@ -1,0 +1,1279 @@
+{
+  "version": 1,
+  "read_basis": "sha256:d18bddf46c0446e674ba7cddd6c52903127aa1050c77e5079bd91a5e690b8d00",
+  "source": {
+    "source_id": "leadperfection-requirements",
+    "source_cid": "sha256:4e309baec9808559b24055cba1f877ee3eaeb8acedb3354a598648a46b6857b1"
+  },
+  "use_cases": [
+    {
+      "temp_ref": "n1",
+      "title": "Sign in to LeadPerfection",
+      "description": "The observed automation user accesses the login page from the entry URL, can choose Microsoft sign-in using the configured login credentials and decline the persistent-sign-in prompt to arrive at Start, while the alternate external-contractor email-code entry is visible but its outcome was not exercised; an idle or aged session returning to login after about an hour remains unconfirmed.",
+      "summary": "Access the application through the observed sign-in route.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables authenticated access to operational pages.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L16-L19",
+        "quote": "Signing in there with `{{login_user}}` and `{{login_password}}`, then answering \"No\" to \"Stay signed in?\", lands on the Start page at /Start.html."
+      },
+      "criteria": [
+        {
+          "text": "Signed-out entry shows User Login with Login heading; Microsoft and external-contractor Email/Send Email Code options are offered, with only the Microsoft outcome observed.",
+          "cite": {
+            "anchor": "L16-L18",
+            "quote": "The login page offers a \"Continue with Microsoft\" link, and an \"External contractor\" section with an Email box and a \"Send Email Code\" button."
+          }
+        },
+        {
+          "text": "Microsoft option opens login.microsoftonline.com; configured credentials and No to Stay signed in? land on /Start.html with the signed-in name in the header.",
+          "cite": {
+            "anchor": "L18-L20",
+            "quote": "Signing in there with `{{login_user}}` and `{{login_password}}`, then answering \"No\" to \"Stay signed in?\", lands on the Start page at /Start.html."
+          }
+        },
+        {
+          "text": "Unconfirmed: a session idle or older than about an hour returns to login; no exact timeout is asserted.",
+          "cite": {
+            "anchor": "L23-L23",
+            "quote": "To confirm: a session that is idle or older than about an hour returns to the login page."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n2",
+      "title": "Sign out of LeadPerfection",
+      "description": "The signed-in automation user uses the header's Log Out action to return to login, after which reopening the Start page continues to show login rather than an authenticated page.",
+      "summary": "End access and prevent reuse of the signed-out session.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Protects account access after a user leaves.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L21-L22",
+        "quote": "Choosing Log Out returns the user to the login page, and opening /Start.html afterwards shows the login page again."
+      },
+      "criteria": [
+        {
+          "text": "After Log Out, return to login and direct navigation to /Start.html still shows login.",
+          "cite": {
+            "anchor": "L22-L22",
+            "quote": "Choosing Log Out returns the user to the login page, and opening /Start.html afterwards shows the login page again."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n3",
+      "title": "Create a lead with an appointment request",
+      "description": "The observed user records contact, co-owner, product, source, promoter, appointment, consent and notes information in the Lead Entry Form, can clear entries, hide source fields or inspect availability, and submits a lead when the unspecified required fields are filled; empty-submit validation and the successful confirmation remain unverified.",
+      "summary": "Capture a new lead and requested appointment.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Captures potential sales opportunities.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L103-L115",
+        "quote": "Submitting the form with the required fields filled creates a lead. To confirm: which fields are required, and what confirmation is shown."
+      },
+      "criteria": [
+        {
+          "text": "Form includes First Name, Last Name, CoOwner First, CoOwner Last, Phone Number, Alt Phone, Address, City, State, Zip, Email, Product, Promoter, Source, Sub Source, Appt Date, Appt Time, homeowner consent and Notes.",
+          "cite": {
+            "anchor": "L106-L106",
+            "quote": "The form offers: First Name, Last Name, CoOwner First, CoOwner Last, Phone Number, Alt Phone, Address, City, State, Zip, Email, Product, Promoter, Source, Sub Source, Appt Date, Appt Time, a homeowner consent checkbox, and Notes."
+          }
+        },
+        {
+          "text": "Product options include Bath, KitCF, KitRef and PatioDr; Source includes BJs, Canvass, Home Show and Malls; appointment time offers half-hour slots starting at 7am.",
+          "cite": {
+            "anchor": "L107-L109",
+            "quote": "The Product selector includes Bath, KitCF, KitRef and PatioDr."
+          }
+        },
+        {
+          "text": "Source options include BJs, Canvass, Home Show and Malls.",
+          "cite": {
+            "anchor": "L108-L108",
+            "quote": "The Source selector includes BJs, Canvass, Home Show and Malls."
+          }
+        },
+        {
+          "text": "Appointment time offers half-hour slots starting at 7am.",
+          "cite": {
+            "anchor": "L109-L109",
+            "quote": "The Appt Time selector offers half-hour slots starting at 7am."
+          }
+        },
+        {
+          "text": "Clear empties the form; hiding Promoter Src/Sub hides those three fields, and Forward Look shows availability (last two outcomes unconfirmed).",
+          "cite": {
+            "anchor": "L110-L113",
+            "quote": "Choosing \"Hide Promoter Src/Sub\" hides the Promoter, Source and Sub Source fields. To confirm."
+          }
+        },
+        {
+          "text": "Unconfirmed: complete submission creates a lead, while empty submission displays validation messages and creates nothing; required fields and success confirmation are unknown.",
+          "cite": {
+            "anchor": "L114-L115",
+            "quote": "Submitting the form empty shows validation messages and creates nothing. To confirm."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n4",
+      "title": "Fast-enter a prospect and lead",
+      "description": "The observed user enters prospect, contact, lead and optionally appointment information using the two Fast Entry modes, checks potential existing matches and errors or warnings, and submits a complete entry to create prospect and lead records, with all creation and validation outcomes still to confirm.",
+      "summary": "Create a prospect and lead in one entry.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Accelerates capture of new sales prospects.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L119-L129",
+        "quote": "Submitting a complete form creates a prospect and a lead. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Modes are PROSPECT & LEAD and PROSPECT, LEAD & APPOINTMENT.",
+          "cite": {
+            "anchor": "L121-L121",
+            "quote": "The page shows two tabs: \"PROSPECT & LEAD\" and \"PROSPECT, LEAD & APPOINTMENT\"."
+          }
+        },
+        {
+          "text": "Form includes Prefix, First Name, Last Name, Suffix, Address1, Address2, Zip, City, State, Phone, Phone Type, Email, Email 2, Directions, entry date, Product, Qty, Sales Rep, Promoter, Grade, Source, Source-Sub and notes.",
+          "cite": {
+            "anchor": "L122-L122",
+            "quote": "The form offers: Prefix, First Name, Last Name, Suffix, Address1, Address2, Zip, City, State, Phone, Phone Type, Email, Email 2, Directions, entry date, Product, Qty, Sales Rep, Promoter, Grade, Source, Source-Sub and notes."
+          }
+        },
+        {
+          "text": "Phone Type includes Home, Work, Cell and Pager; Grade includes Priority, Prime, Plus and Cxl/Save.",
+          "cite": {
+            "anchor": "L123-L124",
+            "quote": "The Phone Type selector includes Home, Work, Cell and Pager."
+          }
+        },
+        {
+          "text": "Grade includes Priority, Prime, Plus and Cxl/Save.",
+          "cite": {
+            "anchor": "L124-L124",
+            "quote": "The Grade selector includes Priority, Prime, Plus and Cxl/Save."
+          }
+        },
+        {
+          "text": "Unconfirmed: matching existing details appear in Potential Matches; missing required fields appear under Errors and Warnings.",
+          "cite": {
+            "anchor": "L125-L129",
+            "quote": "Submitting with required fields missing lists the problems under Errors and Warnings. To confirm."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n5",
+      "title": "Maintain prospect contact information",
+      "description": "The observed user opens a prospect's Contact Detail through search or the most-recently-viewed route, inspects its tabbed general and lead information, and can save changed name, address or phone data for subsequent reload, with persistence unverified.",
+      "summary": "Inspect and update a prospect's contact record.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Keeps customer information usable for sales outreach.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L76-L84",
+        "quote": "Editing the prospect's name, address or phone and saving. To confirm: the saved values show after a reload."
+      },
+      "criteria": [
+        {
+          "text": "Contact Detail shows prospect name and ID and General, Overview, Property, Calls, Callbacks, To Do, Nearby, Sales, Notes, Email and Documents tabs.",
+          "cite": {
+            "anchor": "L78-L80",
+            "quote": "The page shows these tabs: General, Overview, Property, Calls, Callbacks, To Do, Nearby, Sales, Notes, Email, Documents."
+          }
+        },
+        {
+          "text": "General shows name, address, phone and directions, with a leads table of Entry Date, Product, Dispo, Curr Appt, Market, Rank and Script.",
+          "cite": {
+            "anchor": "L81-L82",
+            "quote": "The General tab shows a leads table with these columns: Entry Date, Product, Dispo, Curr Appt, Market, Rank, Script."
+          }
+        },
+        {
+          "text": "Phone lookup selector's first option is Dial Five9; saved contact edits should persist after reload (unconfirmed).",
+          "cite": {
+            "anchor": "L83-L84",
+            "quote": "The Phone section offers a phone lookup selector whose first option is \"Dial Five9\"."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n6",
+      "title": "Manage sales appointments and presentation results",
+      "description": "The observed user examines seven-day sales availability, appointment assignment views and presentation results by market and date, assigns appointments to sales representatives, edits presentation results and can email one or all recipients, with the data-changing results not exercised.",
+      "summary": "Coordinate sales-rep assignments and presentation follow-up.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supports conversion and allocation of sales appointments.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L142-L156",
+        "quote": "Assigning an appointment to a sales rep on an Assignment page. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Schedule displays seven days from selected date, Sales Rep Name, M/A/LA/E slots and Transfer, with market/date refresh (unconfirmed).",
+          "cite": {
+            "anchor": "L142-L144",
+            "quote": "The schedule grid shows seven day columns starting from the chosen date, a \"Sales Rep Name\" column, slot columns M, A, LA and E, and a Transfer column."
+          }
+        },
+        {
+          "text": "Assignment offers Hide Off Sched and Hide Custom Notes, with Unassigned Appointments, Morning, Afternoon, Late Afternoon, Evening and Sales Rep columns.",
+          "cite": {
+            "anchor": "L145-L146",
+            "quote": "The Assignment grid has these columns: Unassigned Appointments, Morning, Afternoon, Late Afternoon, Evening, Sales Rep."
+          }
+        },
+        {
+          "text": "Assignment ANR includes # of Appointments, Miles Driven, Expected Value and Efficiency; V2 shows Sales Rep Availability and Appointments with time-of-day and Market.",
+          "cite": {
+            "anchor": "L147-L148",
+            "quote": "Sales > Assignment ANR adds summary figures: # of Appointments, Miles Driven, Expected Value, Efficiency."
+          }
+        },
+        {
+          "text": "Presentation sort options are Sales Rep, Appt Time, Dispo and Status, and offers Refresh, Email All, Edit and Email.",
+          "cite": {
+            "anchor": "L149-L149",
+            "quote": "Sales > Presentation (/Present.html) shows a Market selector, a date box, a Sort By selector (Sales Rep, Appt Time, Dispo, Status), and Refresh, Email All, Edit and Email buttons."
+          }
+        },
+        {
+          "text": "Presentation shows Edit, Sales Rep, District, Customer, Disposition, Follow Up, Email and Status, plus appointment/sales totals; editing and emailing outcomes are unconfirmed.",
+          "cite": {
+            "anchor": "L150-L156",
+            "quote": "The Presentation table has these columns: Edit, Sales Rep, District, Customer, Disposition, Follow Up, Email, Status, and shows appointment and sales totals."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n7",
+      "title": "Update a production job",
+      "description": "The observed user locates or reopens a job, inspects its general, service, payment, finance and other detail tabs and changes job status, contract or financing data or generates a job number, with saves and number assignment unconfirmed.",
+      "summary": "Maintain production and financial job details.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Keeps revenue-bearing production records current.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L184-L194",
+        "quote": "Changing a job's status, contract or financing values on Job Detail and saving. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Job Detail tabs are General, Milestone Dates, Service, Payments, To Do, Comments, Notes, Documents, Permits, Commissions, Job Cost, Change Orders, Financing and Email.",
+          "cite": {
+            "anchor": "L185-L185",
+            "quote": "Job Detail shows these tabs: General, Milestone Dates, Service, Payments, To Do, Comments, Notes, Documents, Permits, Commissions, Job Cost, Change Orders, Financing, Email."
+          }
+        },
+        {
+          "text": "General shows Status/Date and Customer Info, Contract, Sales Rep / Commission, Financing, Resources, Additional Products, User Field, Job Sub Tables and Job Reports sections.",
+          "cite": {
+            "anchor": "L186-L186",
+            "quote": "The General tab shows Status and Date, and sections named Customer Info, Contract, Sales Rep / Commission, Financing, Resources, Additional Products, User Field, Job Sub Tables and Job Reports."
+          }
+        },
+        {
+          "text": "Generate Job# should assign a job number (unconfirmed).",
+          "cite": {
+            "anchor": "L194-L194",
+            "quote": "\"Generate Job#\" assigns a job number. To confirm."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n8",
+      "title": "Manage production accounting records",
+      "description": "The observed user reaches production accounting tables for accounts receivable, income, sales, commissions and installs across new, pending and batch states, and can inspect or conditionally edit records using the shared table-page workflow; the QB Sync page was not opened and no synchronization is assumed.",
+      "summary": "Work with production accounting lists.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supports financial processing and payment visibility.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L199-L201",
+        "quote": "Production > Accounting lists: AR Payments, AR Pending, AR Batches, Income Payments, Income Pending, Income Batches, Sales New, Sales Pending, Sales Batches, Commissions to Pay, Commissions Pending, Commission Batches, Installs New, Installs Pending, Install Batches, Operating Stmt, QB Sync."
+      },
+      "criteria": [
+        {
+          "text": "Accounting destinations are AR Payments/Pending/Batches, Income Payments/Pending/Batches, Sales New/Pending/Batches, Commissions to Pay/Pending/Batches, Installs New/Pending/Batches, Operating Stmt and QB Sync; all but QB Sync are table pages, while QB Sync behavior is unknown.",
+          "cite": {
+            "anchor": "L199-L201",
+            "quote": "Each accounting page except QB Sync opens as a table page (see section 17)."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n9",
+      "title": "Import a Do Not Call list",
+      "description": "The observed user reaches Marketing's Import DNC List page to import a list, while the observed server-directory error on load and the unexercised import outcome constrain what can be claimed.",
+      "summary": "Bring contact suppression records into marketing.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Helps enforce do-not-call compliance.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L209-L213",
+        "quote": "Importing a Do Not Call list. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Observed page-load error alert reads Error reading server directory; successful import outcome is unconfirmed.",
+          "cite": {
+            "anchor": "L209-L209",
+            "quote": "Known issue seen during the walk: the page showed an alert reading \"Error reading server directory\" on load."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n10",
+      "title": "Run targeted marketing outreach",
+      "description": "The observed user selects recipient filters and checks matching record counts on Email Server or Direct Mail, then may send a mailing from Email Server's third step, with actual sending unconfirmed.",
+      "summary": "Count recipients and send filtered marketing messages.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables targeted revenue-generating campaigns.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L206-L212",
+        "quote": "Sending a mailing from Email Server step 3. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Email Server has three steps and filters including No Contact, Appt Reminder and New Installations, plus Get Count and Filter Results.",
+          "cite": {
+            "anchor": "L206-L206",
+            "quote": "Marketing > Email Server (/MailSvr.html) shows three steps, a \"Select A Filter\" selector (including No Contact, Appt Reminder, New Installations), a \"Get Count\" button and a \"Filter Results\" box."
+          }
+        },
+        {
+          "text": "Direct Mail offers Select A Filter, Get Count and Filter Results; selected filter count outcome is unconfirmed.",
+          "cite": {
+            "anchor": "L207-L208",
+            "quote": "Choosing a filter and \"Get Count\" shows how many records match. To confirm."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n11",
+      "title": "Configure call-center dialing and issue handling",
+      "description": "The observed user checks issue records by market and date, selects or clears issue rows for saving, and can change dialing-control grid cells to alter dialing rules, though both writes remain unconfirmed.",
+      "summary": "Control issue selections and outbound dialing rules.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Maintains call-center operations and dialing compliance.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L162-L175",
+        "quote": "Changing a cell on Dial Control changes dialing rules. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Issue controls include Check All, Check CNF Only, Uncheck All and Save, with Market/date/Sort By selectors and totals.",
+          "cite": {
+            "anchor": "L162-L163",
+            "quote": "Call Center > Issue (/Issue.html) shows a Market selector, a date box, a Sort By selector, and Check All, Check CNF Only, Uncheck All and Save buttons."
+          }
+        },
+        {
+          "text": "Issue columns are Market, Customer, City/St/Zip, Source-Sub, Phone, Appt Time, Source, Product, Dispo, Grade and Issue; saving checked rows is unconfirmed.",
+          "cite": {
+            "anchor": "L163-L173",
+            "quote": "Save on the Issue page stores the checked rows. To confirm."
+          }
+        },
+        {
+          "text": "Dial Control has queues, Show entries and Search; cell changes to dialing rules are unconfirmed.",
+          "cite": {
+            "anchor": "L169-L175",
+            "quote": "Call Center > Dial Control (/dialcontrol.html) shows a grid of queues with a \"Show entries\" selector and a Search box."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n12",
+      "title": "Handle a live phone call",
+      "description": "The observed user can select a phone device and access Answer in the header and, when a live call is available, answer, hold, transfer or hang up, but none of the live-call outcomes was exercised.",
+      "summary": "Operate live calls from header phone controls.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supports real-time customer contact.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L176-L176",
+        "quote": "Answering, holding, transferring or hanging up a call from the header phone controls. Needs a live call. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Phone controls include device selector and Answer, with answer, hold, transfer and hang-up outcomes requiring a live call and remaining unconfirmed.",
+          "cite": {
+            "anchor": "L33-L33",
+            "quote": "The header shows a phone device selector and an Answer button."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n13",
+      "title": "Change the account password",
+      "description": "The observed user views Old Password, New Password and Confirm Password in the profile's Change Password tab and may change the password, but this must not be tried with the shared test login and the outcome is unconfirmed.",
+      "summary": "Update account authentication credentials.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Maintains account security.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L230-L234",
+        "quote": "Changing the password. Do not run this with the shared test login."
+      },
+      "criteria": [
+        {
+          "text": "Change Password offers Old Password, New Password and Confirm Password; password change is unconfirmed and must not run on the shared test login.",
+          "cite": {
+            "anchor": "L232-L234",
+            "quote": "CHANGE PASSWORD shows Old Password, New Password and Confirm Password boxes. To confirm."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n14",
+      "title": "Administer user access",
+      "description": "The observed automation user views Users or Profiles and searches user-security records, and may change a user's branch access or profile, with authorization beyond this user and the save outcome unknown.",
+      "summary": "Inspect and update application user permissions.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Controls security-sensitive access.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L269-L275",
+        "quote": "Changing a user's branch access or profile. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "User Security offers Users and Profiles views, Search for record and ID, LastName, FirstName, UserName, Branch Access, Assign and Profile columns; search narrowing is unconfirmed.",
+          "cite": {
+            "anchor": "L269-L270",
+            "quote": "Security > User Access (/Security.html) shows \"User Security\" with Users and Profiles views, a \"Search for record\" box, and columns ID, LastName, FirstName, UserName, Branch Access, Assign, Profile."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n15",
+      "title": "Export application data",
+      "description": "The observed automation user can navigate the Security Export wizard, choose a view, table, report, SQL statement or saved specification as a source, and run through Finish, although what is produced has not been confirmed.",
+      "summary": "Prepare and run a security-area data export.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables controlled retrieval of potentially sensitive data.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L271-L276",
+        "quote": "Running an export to its FINISH step. To confirm what is produced."
+      },
+      "criteria": [
+        {
+          "text": "Export wizard steps are START, SOURCE, COLUMNS, CRITERIA, SORT and FINISH; source choices are VIEW, TABLE, REPORT, SQL STMT and SAVED SPEC.",
+          "cite": {
+            "anchor": "L271-L271",
+            "quote": "Security > Export (/ExportCtrl.html) shows a wizard with steps START, SOURCE, COLUMNS, CRITERIA, SORT, FINISH, and data source choices VIEW, TABLE, REPORT, SQL STMT and SAVED SPEC."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n16",
+      "title": "Register the company for SMS",
+      "description": "The observed automation user sees the SMS registration form's company, address, contact and anticipated-use sections and could submit required fields, but must not submit it in a shared environment and its outcome is unconfirmed.",
+      "summary": "Submit company SMS registration.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supports regulated messaging registration.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L274-L277",
+        "quote": "Submitting the SMS Registration form. Do not run this in a shared environment."
+      },
+      "criteria": [
+        {
+          "text": "Registration sections are Company Info, Company Address, Primary Contact, optional Secondary Contact and Anticipated Usage; required fields marked *, with Clear and Submit.",
+          "cite": {
+            "anchor": "L274-L274",
+            "quote": "Security > SMS Registration (/SMSRegistrationForm.html) shows a form with sections Company Info, Company Address, Primary Contact, Secondary Contact (optional) and Anticipated Usage, required fields marked with *, and Clear and Submit buttons."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n17",
+      "title": "Maintain security and setup table records",
+      "description": "The observed automation user navigates shared table pages including Setup and Security, filters and pages records, edits and saves a row and may add or delete only where the particular table allows it; most table pages were not opened and their available operations remain unconfirmed.",
+      "summary": "Maintain configurable application tables.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Keeps operational configuration and security reference data current.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L238-L246",
+        "quote": "Choosing Edit on a row opens it for editing, and saving updates the row. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "About 205 entries use shared table layout; each has title, menu breadcrumb, grid, Click on a column filter, Go to page and Row count (10, 25, 50, 100 and more).",
+          "cite": {
+            "anchor": "L238-L241",
+            "quote": "A table page shows a grid with the table's columns, a filter box labelled \"Click on a column\", a \"Go to page\" selector and a \"Row count\" selector (10, 25, 50, 100 and more)."
+          }
+        },
+        {
+          "text": "Markets columns are Edit, ID, ShortName, MediumName, LongName, ManagerID, AdminID, Phone, Fax, Active, TimeSlot1, TimeSlot2; Scfs columns are ID and SCF.",
+          "cite": {
+            "anchor": "L242-L243",
+            "quote": "Example: Setup > Territory > Markets shows columns Edit, ID, ShortName, MediumName, LongName, ManagerID, AdminID, Phone, Fax, Active, TimeSlot1, TimeSlot2."
+          }
+        },
+        {
+          "text": "Scfs columns are ID and SCF.",
+          "cite": {
+            "anchor": "L243-L243",
+            "quote": "Example: Setup > Territory > Scfs shows columns ID and SCF."
+          }
+        },
+        {
+          "text": "Row count changes rows shown and Go to page navigates; row edits should persist, while add/delete availability varies by table and remains unconfirmed.",
+          "cite": {
+            "anchor": "L244-L246",
+            "quote": "Adding or deleting a row. To confirm whether each table allows it."
+          }
+        },
+        {
+          "text": "Setup families are Global, Customer, Territory, Job, Call Mgmt, Milestone, Query, Mail, Conversion, Next Actions and My Home Renovator; Security and several other modules also expose table pages.",
+          "cite": {
+            "anchor": "L52-L53",
+            "quote": "Setup lists these sub-menus: Global, Customer, Territory, Job, Call Mgmt, Milestone, Query, Mail, Conversion, Next Actions, My Home Renovator."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n18",
+      "title": "Find and inspect prospects",
+      "description": "The observed user searches from Prospects Search or the Start header pop-up using identifiers or contact details, optionally expands more fields and matching controls, then sorts and pages results and selects a prospect; combined-field, Sounds Like and Partial Match semantics are unspecified, while the empty-result and Back-link outcomes remain unconfirmed or affected by a known issue.",
+      "summary": "Locate prospects and open their records.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Provides access to existing customer opportunities.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L60-L72",
+        "quote": "Entering a last name and choosing \"Go >>\" lists matching prospects in the results table. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Search has Phone, Last Name, Prospect #, Job #, Sounds Like and Partial Match, Clear, More and Go >>; extra fields are Address 1/2, First Name, City, State, Zip/Postal Code, Email, Appt Date, Contract Date, Gross Sale $, market, sales rep, source and promoter (expansion unconfirmed).",
+          "cite": {
+            "anchor": "L61-L63",
+            "quote": "Choosing More reveals extra search fields: Address 1, Address 2, First Name, City, State, Zip/Postal Code, Email, Appt Date, Contract Date, Gross Sale $, and selectors for market, sales rep, source and promoter. To confirm: these fields exist on the page but were not seen opened."
+          }
+        },
+        {
+          "text": "Paging has <<, <, >, >> and Go to page; Row count 4, 10, 25, 50, 100, 250, 500; sort Last Name, First Name, Address, City, Prospect ID#, Job # with Asc/Desc.",
+          "cite": {
+            "anchor": "L64-L64",
+            "quote": "The results panel has paging controls (<<, <, >, >>), a \"Go to page\" selector, a \"Row count\" selector (4, 10, 25, 50, 100, 250, 500) and a \"Sort By\" selector (Last Name, First Name, Address, City, Prospect ID#, Job #) with Asc and Desc."
+          }
+        },
+        {
+          "text": "Results columns are Select, Prosp #, Last Name, First Name, Phone, Address, City, State, Zip, Job #, Contract Dt and Sale $.",
+          "cite": {
+            "anchor": "L65-L65",
+            "quote": "The results table has these columns: Select, Prosp #, Last Name, First Name, Phone, Address, City, State, Zip, Job #, Contract Dt, Sale $."
+          }
+        },
+        {
+          "text": "Unconfirmed: no last-name match shows empty list or no-results message; Clear empties boxes, paging and row-count update results, and selecting a row opens Contact Detail.",
+          "cite": {
+            "anchor": "L67-L70",
+            "quote": "Searching for a last name that matches nobody shows an empty result list or a no-results message. To confirm."
+          }
+        },
+        {
+          "text": "Back should return to previous page but earlier run left it unchanged; header search starts closed and includes Phone, Last Name, Prospect #, Search >> and Clear.",
+          "cite": {
+            "anchor": "L71-L72",
+            "quote": "The Start page offers the same search in a pop-up panel opened from the header search icon, with Phone, Last Name, Prospect # boxes, a \"Search >>\" button and a Clear link. The panel is closed when the Start page first loads."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n19",
+      "title": "Manage prospect follow-up tasks",
+      "description": "The observed user views and filters tasks on To Do List or from the home dashboard, creates a prospect to-do item and edits a task's category, assignees, due date, completion state and notes, with refresh, cross-page appearance and saved edits not exercised.",
+      "summary": "Track and update prospect to-do work.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Keeps customer follow-up actionable.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L91-L99",
+        "quote": "Choosing Edit on a row opens an edit form with category, assigned workgroup, assigned employee, due date, a completed checkbox and notes. Saving it updates the row. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "View modes are Mine Only, All, By Workgroup and By Employee; Range includes Past Due, Due within 7 Days, All Open Items and two Completed in ranges.",
+          "cite": {
+            "anchor": "L94-L95",
+            "quote": "The page offers a Range selector whose options include Past Due, Due within 7 Days, All Open Items and two \"Completed in\" ranges."
+          }
+        },
+        {
+          "text": "View modes are Mine Only, All, By Workgroup and By Employee.",
+          "cite": {
+            "anchor": "L94-L94",
+            "quote": "The page offers a View selector with: Mine Only, All, By Workgroup, By Employee."
+          }
+        },
+        {
+          "text": "List columns are Edit, Type / Due, Assigned To, Notes, Type, Record, Entered and Completed; Refresh after changing View or Range should reload the list (unconfirmed).",
+          "cite": {
+            "anchor": "L96-L98",
+            "quote": "The list has these columns: Edit, Type / Due, Assigned To, Notes, Type, Record, Entered, Completed."
+          }
+        },
+        {
+          "text": "Dashboard Past Due options are Past Due, Open + Recent, All Open, Due w/in 7 Days and Compl w/in 7 Dys; See All Records opens /todo.html.",
+          "cite": {
+            "anchor": "L29-L31",
+            "quote": "The Past Due dropdown offers: Past Due, Open + Recent, All Open, Due w/in 7 Days, Compl w/in 7 Dys."
+          }
+        },
+        {
+          "text": "Adding a prospect to-do item should appear on To Do List (unconfirmed).",
+          "cite": {
+            "anchor": "L86-L86",
+            "quote": "Adding a to-do item on the To Do tab. To confirm: it appears on the To Do List page."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n20",
+      "title": "Record prospect communications",
+      "description": "The observed user can inspect the prospect's Notes and Email tabs, add a note to the record and send an email from it, though note persistence and email delivery were not exercised.",
+      "summary": "Document notes and send prospect email.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Preserves sales-contact history and outreach.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L85-L87",
+        "quote": "Adding a note on the Notes tab. To confirm: the note appears in the list."
+      },
+      "cites": [
+        {
+          "anchor": "L85-L87",
+          "quote": "Adding a note on the Notes tab. To confirm: the note appears in the list."
+        },
+        {
+          "anchor": "L87-L87",
+          "quote": "Sending an email from the Email tab. To confirm."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "New note should appear in Notes list after adding (unconfirmed); email can be sent from Email tab (unconfirmed).",
+          "cite": {
+            "anchor": "L85-L87",
+            "quote": "Adding a note on the Notes tab. To confirm: the note appears in the list."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n21",
+      "title": "Search cold-call records",
+      "description": "The observed user searches cold-call entries by phone, last name or ID, clears search input and examines sortable, paginated results, with matching by last name unconfirmed.",
+      "summary": "Locate cold-call prospects.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supports call-list lookup and outreach.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L135-L138",
+        "quote": "Searching by last name lists matching cold-call records. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Search offers Phone, Last Name, ID #, Clear and Search >>; results have CCD ID#, Last Name, First Name, Phone, Address, City, State, Zip and List.",
+          "cite": {
+            "anchor": "L135-L136",
+            "quote": "The results table has these columns: CCD ID#, Last Name, First Name, Phone, Address, City, State, Zip, List."
+          }
+        },
+        {
+          "text": "Results support paging and row count, sorting by Last Name, First Name, Address or City.",
+          "cite": {
+            "anchor": "L137-L137",
+            "quote": "The results offer paging, a row count selector and a Sort By selector (Last Name, First Name, Address, City)."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n22",
+      "title": "Work inbound leads",
+      "description": "The observed user checks inbound lead queue and unchecked-out counts and requests the next inbound lead to process, which should check it out to that user but remains unconfirmed.",
+      "summary": "Claim the next inbound lead for processing.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Moves inbound opportunities into active handling.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L166-L172",
+        "quote": "\"Get Next Inbound Lead to Process\" checks a lead out to the user. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Inbound Leads shows number queued and not checked out with Get Next Inbound Lead to Process; checking a lead out to the user is unconfirmed.",
+          "cite": {
+            "anchor": "L166-L172",
+            "quote": "Call Center > Inbound Leads (/Inbound.html) shows the number of leads in the queue, the number not checked out, and a \"Get Next Inbound Lead to Process\" button."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n23",
+      "title": "Upload a cold-call list",
+      "description": "The observed user reviews previously uploaded cold-call files and may upload a new file, while the upload result, allowed file formats and size limits were not observed.",
+      "summary": "Add a call-list file for outreach.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supplies outbound calling inventory.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L170-L174",
+        "quote": "UPLOAD FILE adds a cold call list. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Previously Uploaded Cold Call Files columns are Id, Descr, Loaded, Expires, File Name, Script, # Recs, # Avail, Default Source, Active and Action; UPLOAD FILE adds a list (unconfirmed).",
+          "cite": {
+            "anchor": "L170-L170",
+            "quote": "Call Center > Cold Call Lists (/ccupload.html) shows \"Previously Uploaded Cold Call Files\" with columns Id, Descr, Loaded, Expires, File Name, Script, # Recs, # Avail, Default Source, Active, Action, and an UPLOAD FILE button."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n24",
+      "title": "Review call-center activity and appointment capacity",
+      "description": "The observed user reviews appointment detail and overview, market-specific forward-looking slots, agent dialing results and queue pipeline using available date, market, agent, mode and filter controls; market refresh and downstream actions remain unconfirmed.",
+      "summary": "Monitor call-center workload and availability.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Informs staffing and appointment decisions.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L160-L168",
+        "quote": "Call Center > Forward Look (/Forwardlook.html) shows a Market selector, a legend of Not Available, Available and Can Overbook, and a grid of time slots against the next 13 days."
+      },
+      "criteria": [
+        {
+          "text": "Appointment Detail uses Morning, Afternoon, Late Afternoon and Evening; Overview has Date, Time Slot, Requests, Confirmed, Verified, Set, Follow Up, Needed and Over.",
+          "cite": {
+            "anchor": "L160-L161",
+            "quote": "Call Center > Overview (/SchOverview.html) shows \"Appointment Overview\" with a Market selector, a date box, and columns Date, Time Slot, Requests, Confirmed, Verified, Set, Follow Up, Needed, Over."
+          }
+        },
+        {
+          "text": "Forward Look states are Not Available, Available and Can Overbook across next 13 days; changing Market reloads grid (unconfirmed).",
+          "cite": {
+            "anchor": "L164-L165",
+            "quote": "Call Center > Forward Look (/Forwardlook.html) shows a Market selector, a legend of Not Available, Available and Can Overbook, and a grid of time slots against the next 13 days."
+          }
+        },
+        {
+          "text": "Dialing Results modes are By Result, By Agent, By Call Type and By Queue, with agent/date filters and Group, # Calls, View and Total.",
+          "cite": {
+            "anchor": "L167-L167",
+            "quote": "Call Center > Dialing Results (/callcenter.html) shows an Agents selector, Start Date and End Date boxes, a Mode selector (By Result, By Agent, By Call Type, By Queue), a Refresh button, and a table with Group, # Calls and View columns and a Total row."
+          }
+        },
+        {
+          "text": "Pipeline provides Filter and Toggle View, Queue, # Leads, Available To Call, View and Totals.",
+          "cite": {
+            "anchor": "L168-L168",
+            "quote": "Call Center > Pipeline (/pipeline.html) shows a Filter selector, a \"Toggle View\" button, and a table with Queue, # Leads, Available To Call and View columns and a Totals row."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n25",
+      "title": "Find and review production jobs",
+      "description": "The observed user searches production jobs by customer, job, prospect, address or service ticket identifiers, sorts and pages results, opens a job's details, and can inspect milestone and installer-acknowledgement views; search outcomes were not exercised.",
+      "summary": "Locate jobs and inspect production progress.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Provides visibility into contracted work.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L180-L189",
+        "quote": "Searching by last name lists matching jobs, and selecting a row opens that job's Job Detail page. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Job Search accepts Last Name, Phone, Job #, Prospect #, Address1, City, Svc Ticket#, Sounds Like, Clear and More.",
+          "cite": {
+            "anchor": "L180-L180",
+            "quote": "Production > Job Search (/JobFilters.html) shows a Search panel with Last Name, Phone, Job #, Prospect #, Address1, City and Svc Ticket# boxes, a \"Sounds Like\" checkbox, a Clear link, a More button and a \"Search >>\" button."
+          }
+        },
+        {
+          "text": "Job result columns are Select, District, Market, Customer Name, Address1, City, State, Zip, Contract Date, Gross Sale $, Product, Sales Rep Name, Sales Rep Name 2, Job_id, Job Number, Status, Last Modified and Last Svc Entered.",
+          "cite": {
+            "anchor": "L181-L181",
+            "quote": "The Job Search results table has these columns: Select, District, Market, Customer Name, Address1, City, State, Zip, Contract Date, Gross Sale $, Product, Sales Rep Name, Sales Rep Name 2, Job_id, Job Number, Status, Last Modified, Last Svc Entered."
+          }
+        },
+        {
+          "text": "Results support paging, Asc/Desc sorts and row counts 10, 25, 50, 100, 250 and an unidentified extra option.",
+          "cite": {
+            "anchor": "L182-L182",
+            "quote": "The results offer paging, a row count selector (10, 25, 50, 100, 250 and one more) and a Sort By selector with Asc and Desc."
+          }
+        },
+        {
+          "text": "Milestone Grid Show entries options are 100, 250, 500 and All, and displays customer, job, market, contract, product/vendor, reps, installers, status, amount, finance, measure, order, permit, ship and receive.",
+          "cite": {
+            "anchor": "L188-L188",
+            "quote": "Production > Milestone Grid (/MilestoneGrid.html) shows Filter, Search and Refresh buttons, a \"Show entries\" selector (100, 250, 500, All), and columns including Customer Information, Job Number, Market, Contract Date, Product/Vendor, Sales Rep(s), Installer(s), Job Status, Contract Amount, Financing, Measure, Ordered, Permit Applied, Ship and Receive."
+          }
+        },
+        {
+          "text": "Installer Acknowledgements sorts by Resource or Appt Time and shows Resource, Market, Customer, Job Type, Appointment and Status.",
+          "cite": {
+            "anchor": "L189-L189",
+            "quote": "Production > Installer Acknowledgements (/joback.html) shows a Market selector, a date box, a Sort By selector (Resource, Appt Time), a Refresh button, and columns Resource, Market, Customer, Job Type, Appointment, Status."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n26",
+      "title": "Process production documents",
+      "description": "The observed user reviews documents in Document Manager and can group, ungroup, delete or process selected documents, though none of those data-changing operations was exercised.",
+      "summary": "Organize and process job documents.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Keeps production paperwork organized.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L190-L195",
+        "quote": "Group, Un-Group, Delete and Process in Document Manager. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Document Manager includes instructions, Group, Un-Group and Delete, with DocDate, FileName, From, Subject, Doc Type, Preview, Select, Group and Process columns.",
+          "cite": {
+            "anchor": "L190-L190",
+            "quote": "Production > Document Manager (/DocMgr.html) shows \"Step 1. Select a document to process\", an Instructions panel, Group, Un-Group and Delete buttons, and columns DocDate, FileName, From, Subject, Doc Type, Preview, Select, Group, Process."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n27",
+      "title": "View reports and dashboards",
+      "description": "The observed user chooses a report group and name, views parameters and an available way to run the chosen report, or switches among executive dashboard choices to see charts, though report selection, execution and dashboard switching results are unconfirmed.",
+      "summary": "Access operational reports and dashboard charts.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Provides operational and sales decision support.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L217-L221",
+        "quote": "Choosing a report shows its parameters and a way to run it. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Report groups are Call Center, General, Letters, Marketing, Production, Sales and Setup, with a dependent Name selector (unconfirmed).",
+          "cite": {
+            "anchor": "L217-L218",
+            "quote": "Reports > Report Generator (/ReportCtrl.html) shows a Group selector (Call Center, General, Letters, Marketing, Production, Sales, Setup) and a Name selector."
+          }
+        },
+        {
+          "text": "Dashboard choices are 1 Call Center Dashboard, 2 Production Dashboard, 3 Executive Dashboard, 4 Setter Goals, 5 Map, Gallery and Slideshow; changing dashboards should load charts (unconfirmed).",
+          "cite": {
+            "anchor": "L220-L221",
+            "quote": "Reports > Dashboards > Executive (/dashboard.html?dbdid=3) shows a dashboard selector with: 1 Call Center Dashboard, 2 Production Dashboard, 3 Executive Dashboard, 4 Setter Goals, 5 Map, plus Gallery and Slideshow options."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n28",
+      "title": "Update personal profile",
+      "description": "The observed user views personal information, avatar, queries, charts and task counts, and may save changed contact information and company-message opt-in using the profile page, with saving outcome unconfirmed.",
+      "summary": "Review and maintain one's profile.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Keeps user contact and notification preferences current.",
+      "risk": "med",
+      "cite": {
+        "anchor": "L229-L233",
+        "quote": "Saving changed personal details. To confirm."
+      },
+      "criteria": [
+        {
+          "text": "Profile tabs are PERSONAL INFO, AVATAR, CHANGE PASSWORD, QUERIES and CHARTS; tasks summary includes open, past due and completed counts.",
+          "cite": {
+            "anchor": "L229-L230",
+            "quote": "The page shows these tabs: PERSONAL INFO, AVATAR, CHANGE PASSWORD, QUERIES, CHARTS."
+          }
+        },
+        {
+          "text": "Personal info includes User Name, First Name, Last Name, Address, City, State, Zip Code, Home Phone Number, Mobile Number, Email, company-message opt-in, Save Changes and Cancel.",
+          "cite": {
+            "anchor": "L231-L231",
+            "quote": "PERSONAL INFO shows: User Name, First Name, Last Name, Address, City, State, Zip Code, Home Phone Number, Mobile Number, Email, and an opt-in checkbox for company messages, with Save Changes and Cancel buttons."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n29",
+      "title": "Monitor the home dashboard",
+      "description": "The signed-in automation user reads Start's sales, calls, lead and service metrics and the system or activities feed, and can move to their tasks or return home via the logo, without depending on fixed record counts.",
+      "summary": "Get a current overview of operational activity.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Gives an at-a-glance operational picture.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L27-L35",
+        "quote": "The Start page shows these statistic tiles: Today's Avg Sale, MTD Sales Volume, Number of Sales Today, # Calls Made Today, Yesterday's Sales Volume, Today's Sales Volume, # Open Service Tickets, Number of Sales Yesterday, # Leads Received This Month, # Leads Received This Week."
+      },
+      "criteria": [
+        {
+          "text": "Start metrics are Today's Avg Sale, MTD Sales Volume, Number of Sales Today, # Calls Made Today, Yesterday's Sales Volume, Today's Sales Volume, # Open Service Tickets, Number of Sales Yesterday, # Leads Received This Month and # Leads Received This Week.",
+          "cite": {
+            "anchor": "L28-L28",
+            "quote": "The Start page shows these statistic tiles: Today's Avg Sale, MTD Sales Volume, Number of Sales Today, # Calls Made Today, Yesterday's Sales Volume, Today's Sales Volume, # Open Service Tickets, Number of Sales Yesterday, # Leads Received This Month, # Leads Received This Week."
+          }
+        },
+        {
+          "text": "Feeds has SYSTEM and ACTIVITIES tabs that show their corresponding lists; logo returns to Start.",
+          "cite": {
+            "anchor": "L32-L34",
+            "quote": "The Start page shows a \"Feeds\" panel with two tabs, SYSTEM and ACTIVITIES. Choosing a tab shows that tab's list."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n30",
+      "title": "Navigate application modules",
+      "description": "The signed-in automation user opens the side menu, expands a module to browse its pages and selects a destination to see its Home > Module > Page breadcrumb, or uses Home to return to Start, with page availability restricted to what was observed for this user.",
+      "summary": "Reach operational pages from the side menu.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Makes application functions discoverable.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L41-L45",
+        "quote": "The side menu lists these modules: Prospects, Sales, Call Center, Production, Marketing, Reports, Setup, Security, CanvassMaster, and a Home link."
+      },
+      "criteria": [
+        {
+          "text": "Menu modules are Prospects, Sales, Call Center, Production, Marketing, Reports, Setup, Security and CanvassMaster, plus Home; selection expands pages and page choice shows Home > Module > Page.",
+          "cite": {
+            "anchor": "L41-L45",
+            "quote": "Choosing a page opens it and shows a breadcrumb of the form \"Home > Module > Page\"."
+          }
+        },
+        {
+          "text": "Prospects destinations are Search, Last, To Do List, Fast Entry, Cold Call Search, Lead Entry Form; Sales includes Schedule, Assignment, Presentation, Tracking Log, Personal Calendar, Sale Differences, Assignment ANR, Assignment V2.",
+          "cite": {
+            "anchor": "L46-L47",
+            "quote": "Prospects lists: Search, Last, To Do List, Fast Entry, Cold Call Search, Lead Entry Form."
+          }
+        },
+        {
+          "text": "Call Center destinations include Detail, Overview, Issue, Forward Look, Inbound Leads, Dialing Results, Pipeline, Dial Control, Hours Worked, Callbacks, Appt Calendar, Appt Schedule, Cold Call Lists, Confirmation Summary, Cold Call Targets and Inbound Queue List.",
+          "cite": {
+            "anchor": "L48-L48",
+            "quote": "Call Center lists: Detail, Overview, Issue, Forward Look, Inbound Leads, Dialing Results, Pipeline, Dial Control, Hours Worked, Callbacks, Appt Calendar, Appt Schedule, Cold Call Lists, Confirmation Summary, Cold Call Targets, Inbound Queue List."
+          }
+        },
+        {
+          "text": "Production destinations include Job Search, Milestone Grid, Last, Production Calendar, Service Calendar, Document Manager, Accounting, Balances Due, Scheduling, S3 Browser, Images to Process, My Actions, Service Grid and Installer Acknowledgements.",
+          "cite": {
+            "anchor": "L49-L49",
+            "quote": "Production lists: Job Search, Milestone Grid, Last, Production Calendar, Service Calendar, Document Manager, Accounting (a sub-menu), Balances Due, Scheduling, S3 Browser, Images to Process, My Actions, Service Grid, Installer Acknowledgements."
+          }
+        },
+        {
+          "text": "Marketing includes ValCodes, Maps, Zipcode Mgmt, Time Schedule, Import DNC List, Event Hours, Source Overview, Source Specific, Offers, Lists, Creatives, Val Code Costs, Email Server, Direct Mail, Marketing Cost Categories, Marketing Cost Detail and My Time Schedule.",
+          "cite": {
+            "anchor": "L50-L50",
+            "quote": "Marketing lists: ValCodes, Maps, Zipcode Mgmt, Time Schedule, Import DNC List, Event Hours, Source Overview, Source Specific, Offers, Lists, Creatives, Val Code Costs, Email Server, Direct Mail, Marketing Cost Categories, Marketing Cost Detail, My Time Schedule."
+          }
+        },
+        {
+          "text": "Reports includes Report Generator, Report Archive, Report Scheduler, Report Schedule Times, Result Graph and Dashboards; Setup has Global, Customer, Territory, Job, Call Mgmt, Milestone, Query, Mail, Conversion, Next Actions and My Home Renovator.",
+          "cite": {
+            "anchor": "L51-L52",
+            "quote": "Reports lists: Report Generator, Report Archive, Report Scheduler, Report Schedule Times, Result Graph, Dashboards (a sub-menu with Call Center, Production, Executive)."
+          }
+        },
+        {
+          "text": "Security offers User Access, Tables, Setup Table Detail, Users, Menus, SubMenus, Lvl3Menu, SQL Jobs, SQL Job Detail, Employees, Export, Import Setup, Passwords, Security Log, IP WhiteList, Hours Schedule, Hours of Operation, S3 Bucket Rights, Training, Notification History, Source API Access, Post Endpoints, SMS Registration; CanvassMaster offers Map View, Canvass Points, Canvass Devices, Canvassers, Canvass Teams and Product Needs.",
+          "cite": {
+            "anchor": "L53-L54",
+            "quote": "CanvassMaster lists: Map View, Canvass Points, Canvass Devices, Canvassers, Canvass Teams, Product Needs."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n31",
+      "title": "Review calendars and sales tracking",
+      "description": "The observed user switches their personal sales calendar among week and list views, returns to today, and browses the Sales Tracking Log's sale status and financial columns and filters, with calendar-change results unconfirmed.",
+      "summary": "Review appointments and sales progress.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Helps manage schedule and sales visibility.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L151-L153",
+        "quote": "Sales > Tracking Log shows a \"Sales Tracking Log\" table with columns View, Sales Rep(s), Customer, City/State, Contract Date, Product, Status, Gross$, Deposit$, Funded Date, Good Business, a filter selector, a page selector and a row count selector."
+      },
+      "criteria": [
+        {
+          "text": "Calendar has SUN through SAT and OPTIONS, TODAY, CALENDAR, WEEK and LIST; WEEK/LIST change views and TODAY returns to current date (unconfirmed).",
+          "cite": {
+            "anchor": "L151-L152",
+            "quote": "Choosing WEEK or LIST changes the calendar view, and TODAY returns to the current date. To confirm."
+          }
+        },
+        {
+          "text": "Tracking Log includes View, Sales Rep(s), Customer, City/State, Contract Date, Product, Status, Gross$, Deposit$, Funded Date and Good Business with filter/page/row selectors.",
+          "cite": {
+            "anchor": "L153-L153",
+            "quote": "Sales > Tracking Log shows a \"Sales Tracking Log\" table with columns View, Sales Rep(s), Customer, City/State, Contract Date, Product, Status, Gross$, Deposit$, Funded Date, Good Business, a filter selector, a page selector and a row count selector."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n32",
+      "title": "Send a dashboard chat message",
+      "description": "The observed user composes a message in the Start-page chat area and sends it, with appearance in the conversation stated only as an unconfirmed expectation.",
+      "summary": "Communicate through dashboard chat.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables in-application collaboration.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L35-L37",
+        "quote": "Sending a chat message. To confirm: the message appears in the conversation."
+      },
+      "criteria": [
+        {
+          "text": "Chat offers USERS, ALERTS and MORE tabs, a message box and send button; message appearance after sending is unconfirmed.",
+          "cite": {
+            "anchor": "L35-L37",
+            "quote": "The page shows a chat area with a \"Type a message here...\" box and a send button, and tabs named USERS, ALERTS and MORE."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n33",
+      "title": "Subscribe from the dashboard",
+      "description": "The observed user can enter an email in the Start-page footer subscribe box to enable SUBMIT, though the document does not establish a successful subscription result.",
+      "summary": "Enter an email for a dashboard subscription.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Provides a path to request updates.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L36-L36",
+        "quote": "The footer shows a subscribe box with a SUBMIT button that stays disabled until an email is entered."
+      },
+      "criteria": [
+        {
+          "text": "SUBMIT stays disabled until an email is entered; subscription result is unspecified.",
+          "cite": {
+            "anchor": "L36-L36",
+            "quote": "The footer shows a subscribe box with a SUBMIT button that stays disabled until an email is entered."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n34",
+      "title": "View marketing and canvassing maps",
+      "description": "The observed user inspects Marketing's recent-leads-by-source map and CanvassMaster's point map, zooms the map and filters canvassing points by From and To dates, with date reload unconfirmed.",
+      "summary": "Visualize recent leads and canvassing points geographically.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Supports geographic marketing planning.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L282-L283",
+        "quote": "Changing the From and To dates reloads the points on the map. To confirm."
+      },
+      "cites": [
+        {
+          "anchor": "L282-L283",
+          "quote": "Changing the From and To dates reloads the points on the map. To confirm."
+        },
+        {
+          "anchor": "L205-L205",
+          "quote": "Marketing > Maps (/cmmap.html) shows a map with zoom in and zoom out buttons and a key reading \"Last 100 Leads by Source\"."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "Marketing map shows Last 100 Leads by Source and zoom controls; CanvassMaster map has From/To date, loaded point count and zoom, with date changes reloading points (unconfirmed).",
+          "cite": {
+            "anchor": "L282-L283",
+            "quote": "CanvassMaster > Map View (/CMMap.html) shows a map with From and To date boxes, a key showing the number of points loaded, and zoom in and zoom out buttons."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n35",
+      "title": "Inspect import setup and training resources",
+      "description": "The observed user reviews Security's import specifications and field mapping table and browses training videos for leads, appointments and maintenance, without claiming execution of an import or effects of the Test and Add New controls.",
+      "summary": "Review import configuration and user training.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Helps users understand configuration and operational procedures.",
+      "risk": "low",
+      "cite": {
+        "anchor": "L272-L273",
+        "quote": "Security > Training (/training.html) shows \"LeadPerfection Training\" with sections including Leads and Appointments, Appointment Setter and Routine Maintenance, each with a \"Watch Now\" button."
+      },
+      "cites": [
+        {
+          "anchor": "L272-L273",
+          "quote": "Security > Training (/training.html) shows \"LeadPerfection Training\" with sections including Leads and Appointments, Appointment Setter and Routine Maintenance, each with a \"Watch Now\" button."
+        },
+        {
+          "anchor": "L272-L272",
+          "quote": "Security > Import Setup (/importsetup.html) shows a Spec selector, \"Show/Hide InQ\", Test and \"Add New\" buttons, and columns Edit, ID, Field Name, Field Type, Value."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "Import Setup shows Spec, Show/Hide InQ, Test and Add New, with Edit, ID, Field Name, Field Type and Value columns; training sections include Leads and Appointments, Appointment Setter and Routine Maintenance with Watch Now.",
+          "cite": {
+            "anchor": "L272-L273",
+            "quote": "Security > Import Setup (/importsetup.html) shows a Spec selector, \"Show/Hide InQ\", Test and \"Add New\" buttons, and columns Edit, ID, Field Name, Field Type, Value."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    }
+  ]
+}

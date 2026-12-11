@@ -1,0 +1,158 @@
+{
+  "login_user": {
+    "value": "",
+    "secret": false,
+    "description": "Configured Microsoft sign-in user for the LeadPerfection test environment."
+  },
+  "login_password": {
+    "value": "",
+    "secret": true,
+    "description": "Password for the configured Microsoft sign-in user."
+  },
+  "matching_last_name": {
+    "value": "Smith",
+    "secret": false,
+    "description": "A last name known to yield at least one prospect in the Renuity test environment; fill before running positive search and detail tests."
+  },
+  "nonmatching_last_name": {
+    "value": "Zzqxnomatch",
+    "secret": false,
+    "description": "A last name confirmed to match no prospect in the Renuity test environment; fill before running the negative search test."
+  },
+  "map_from_date": {
+    "value": "11/01/2026",
+    "secret": false,
+    "description": "Valid CanvassMaster From date, different from the date shown before the test and no later than map_to_date."
+  },
+  "map_to_date": {
+    "value": "11/30/2026",
+    "secret": false,
+    "description": "Valid CanvassMaster To date, different from the date shown before the test and no earlier than map_from_date."
+  },
+  "lead_test_data": {
+    "value": "",
+    "secret": false,
+    "description": "Authorized unique lead fixture containing the real form's required contact and appointment values; may create a record in the test environment."
+  },
+  "lead_test_last_name": {
+    "value": "",
+    "secret": false,
+    "description": "Unique last name contained in lead_test_data and usable to find the created lead in Prospects Search."
+  },
+  "editable_prospect_id": {
+    "value": "",
+    "secret": false,
+    "description": "Prospect # for a test prospect explicitly approved for contact-detail edits in the Renuity test environment."
+  },
+  "updated_contact_name": {
+    "value": "",
+    "secret": false,
+    "description": "Approved new name for the editable prospect, distinct from its existing name."
+  },
+  "updated_contact_address": {
+    "value": "",
+    "secret": false,
+    "description": "Approved new address for the editable prospect, distinct from its existing address."
+  },
+  "updated_contact_phone": {
+    "value": "",
+    "secret": false,
+    "description": "Approved new phone number for the editable prospect, distinct from its existing phone."
+  },
+  "editable_job_prospect_id": {
+    "value": "",
+    "secret": false,
+    "description": "Prospect # of a production job explicitly approved for contract and financing edits in the test environment."
+  },
+  "unnumbered_job_prospect_id": {
+    "value": "",
+    "secret": false,
+    "description": "Prospect # of an unnumbered job explicitly approved for Generate Job# assignment."
+  },
+  "permitted_financing_value": {
+    "value": "",
+    "secret": false,
+    "description": "Permitted replacement financing value for the approved editable job, different from its current value."
+  },
+  "permitted_contract_value": {
+    "value": "",
+    "secret": false,
+    "description": "Permitted replacement contract value for the approved editable job, different from its current value."
+  },
+  "e2e_prospect_id": {
+    "value": "1554185",
+    "secret": false,
+    "description": "Writable existing LeadPerfection prospect ID with a lead created within the last 90 days; test creates an additional lead."
+  },
+  "e2e_product": {
+    "value": "Bath",
+    "secret": false,
+    "description": "Valid Product choice for the new existing-prospect appointment lead."
+  },
+  "e2e_quantity": {
+    "value": "1",
+    "secret": false,
+    "description": "Valid Qty for the new appointment lead."
+  },
+  "e2e_sales_rep": {
+    "value": "Stephens, Luke",
+    "secret": false,
+    "description": "Sales Rep selectable for the prospect's appointment."
+  },
+  "e2e_source": {
+    "value": "Canvass",
+    "secret": false,
+    "description": "Valid nonempty Source for saving the appointment."
+  },
+  "e2e_sub_source": {
+    "value": "Canvass",
+    "secret": false,
+    "description": "Valid nonempty Sub-Source for the chosen Source."
+  },
+  "e2e_appt_date": {
+    "value": "12/12/2026",
+    "secret": false,
+    "description": "Appointment date for the new lead; choose a usable, distinguishable date."
+  },
+  "e2e_appt_time": {
+    "value": "3:00pm",
+    "secret": false,
+    "description": "Appointment time for the new lead on the selected date."
+  },
+  "e2e_orbt_market": {
+    "value": "Duluth (DL)",
+    "secret": false,
+    "description": "Configured Mad City ORBT market to inspect after appointment saves."
+  },
+  "e2e_orbt_day": {
+    "value": "Sat Dec 12",
+    "secret": false,
+    "description": "Independently configured ORBT day for the appointment-response checks."
+  },
+  "e2e_orbt_slot": {
+    "value": "3pm",
+    "secret": false,
+    "description": "Independently configured ORBT slot for the appointment-response checks."
+  },
+  "e2e_orbt_expected_state": {
+    "value": "Full",
+    "secret": false,
+    "description": "Expected ORBT state after the first saved appointment."
+  },
+  "e2e_lead_market": {
+    "value": "DL",
+    "description": "Market code to transfer the new lead to using the Transfer link (customer: DL = Duluth)"
+  },
+  "e2e_lp_url": {
+    "value": "https://i417tst11.renuityhome.com/",
+    "description": "LeadPerfection address of the division under test"
+  },
+  "e2e_orbt_url": {
+    "value": "https://orbt.dev.renuityhome.com/availability",
+    "description": "ORBT Availability page address"
+  },
+  "e2e_orbt_division": {
+    "value": "Mad City",
+    "description": "ORBT division button the market sits under"
+  }
+}

@@ -1,0 +1,9 @@
+anchor: ac-173
+combinatorial:
+  reason: ', but no independent varying input classes or bounded input range exist for covering array/BVA. Negative/error and auth denial lack sourced outcomes; concurrent and retry, API contract, i18n, a11y, layout, empty state, pagination, overflow, currency, media and notification lack distinct sourced outcomes. No budget ceiling; 3 scenarios retained.'
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Evolution of sc-49 for the newly specified order in uc-38 and source L31. State/flow, CRUD and temporal: the sourced save-and-history sequence precedes the independently configured ORBT observation after at least 3 minutes. Data-loss risk requests covering strength=3, but no independent varying input classes or bounded input range exist for covering array/BVA. Negative/error and auth denial lack sourced outcomes; concurrent and retry, API contract, i18n, a11y, layout, empty state, pagination, overflow, currency, media and notification lack distinct sourced outcomes. No budget ceiling; 3 scenarios retained.'

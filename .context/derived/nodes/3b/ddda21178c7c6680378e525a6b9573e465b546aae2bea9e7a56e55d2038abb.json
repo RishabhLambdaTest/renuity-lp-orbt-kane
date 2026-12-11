@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The opened Contact Detail page displays Prospect ID matching {{e2e_prospect_id}}.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"Prospect ID: {{e2e_prospect_id}}","baseline":null}}}

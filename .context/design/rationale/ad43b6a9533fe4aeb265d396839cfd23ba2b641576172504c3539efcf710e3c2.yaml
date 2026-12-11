@@ -1,0 +1,9 @@
+anchor: ac-127
+combinatorial:
+  reason: ; no source-grounded cross-input combinations; three-pair ceiling applied.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Equivalence partitioning on observed read-only Presentation structure. Negative sorting semantics, email delivery, CRUD edits and empty-state outcomes not established; no BVA bounds. Risk-judged strength=2; no source-grounded cross-input combinations; three-pair ceiling applied.

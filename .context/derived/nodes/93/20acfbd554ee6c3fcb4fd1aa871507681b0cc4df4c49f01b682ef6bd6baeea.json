@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The appointment entry under {{e2e_sales_rep}} shows status Set.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"Set","baseline":null}}}

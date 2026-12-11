@@ -1,0 +1,9 @@
+anchor: ac-35
+combinatorial:
+  reason: degraded to 1 for one input. No concrete query length bounds, so BVA not applicable; search-list empty-state applies, i18n/a11y/responsiveness lack path-specific outcomes.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Required negative of the last-name result-set family; source explicitly permits empty list OR no-results message and marks result to confirm. Equivalence class 'known nonmatching'; covering strength=2 degraded to 1 for one input. No concrete query length bounds, so BVA not applicable; search-list empty-state applies, i18n/a11y/responsiveness lack path-specific outcomes.

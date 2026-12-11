@@ -1,0 +1,9 @@
+anchor: ac-95
+combinatorial:
+  reason: 'Read-only happy path grounded in Security > Import Setup at source L272. EQP has no constrained input to partition; BVA has no bounded values; negative, state-flow, CRUD, auth-denial, API, concurrency, idempotency, i18n, accessibility, layout, empty-state, overflow, persistence, temporal, currency, pagination, file and notification paths have no separate supported outcome in this use-case. Auth risk sets covering-array strength 3 but there are no cross-input combinations, so no array applies. Estimate 2 pairs total; explicit max 3 does not bind. No precondition scenario: sign-in is established as test setup using existing credentials, not an imported test.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Read-only happy path grounded in Security > Import Setup at source L272. EQP has no constrained input to partition; BVA has no bounded values; negative, state-flow, CRUD, auth-denial, API, concurrency, idempotency, i18n, accessibility, layout, empty-state, overflow, persistence, temporal, currency, pagination, file and notification paths have no separate supported outcome in this use-case. Auth risk sets covering-array strength 3 but there are no cross-input combinations, so no array applies. Estimate 2 pairs total; explicit max 3 does not bind. No precondition scenario: sign-in is established as test setup using existing credentials, not an imported test.'

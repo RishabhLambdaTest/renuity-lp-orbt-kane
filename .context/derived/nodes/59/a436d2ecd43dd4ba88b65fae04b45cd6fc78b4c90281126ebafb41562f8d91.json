@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Presentation displays Edit, Sales Rep, District, Customer, Disposition, Follow Up, Email, and Status table headings.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"Edit, Sales Rep, District, Customer, Disposition, Follow Up, Email, and Status headings on Presentation"}}}

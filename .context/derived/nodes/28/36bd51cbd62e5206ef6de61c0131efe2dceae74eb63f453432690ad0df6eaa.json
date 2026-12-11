@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The General tab displays a \"PROSPECT INFO\" block.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"PROSPECT INFO block"}}}

@@ -1,0 +1,7 @@
+.testmuai/evidence/
+.testmuai/tests/output-*/
+*.ndjson
+*.err
+.playwright-mcp/
+.DS_Store
+.context/logs/

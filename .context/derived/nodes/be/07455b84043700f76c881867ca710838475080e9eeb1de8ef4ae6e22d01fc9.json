@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"A last-name search known to match nobody shows no prospect result rows.","kind":"forbidden-presence","risk":"med","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"prospect result row"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Sales Assignment displays the Unassigned Appointments, Morning, Afternoon, Late Afternoon, Evening, and Sales Rep grid headings.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"Unassigned Appointments, Morning, Afternoon, Late Afternoon, Evening, and Sales Rep headings on Assignment"}}}

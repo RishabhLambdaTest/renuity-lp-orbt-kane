@@ -1,0 +1,9 @@
+anchor: ac-6
+combinatorial:
+  reason: 'State-flow and auth-gate techniques: external Microsoft transition followed by authenticated Start are consecutive stages of one observed route. Equivalence partitioning separates the observed Microsoft action from the email-code option whose outcome is not documented. Risk-judged covering strength 3 for auth; two inputs (authentication state and entry route) degrade to pairwise strength 2, but unsupported signed-in entry-route combinations and the logged-out direct Start path owned by uc-2 are not new uc-1 scenarios. No BVA because no confirmed input bound; no negative invalid-credential outcome, concurrency, idempotency, CRUD, API-contract, currency, temporal timeout, pagination, empty-state, upload, notification, i18n, perf threshold, or a11y/layout promise is evidenced for this sign-in path. Estimate 2 pairs; max 3, no eviction.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State-flow and auth-gate techniques: external Microsoft transition followed by authenticated Start are consecutive stages of one observed route. Equivalence partitioning separates the observed Microsoft action from the email-code option whose outcome is not documented. Risk-judged covering strength 3 for auth; two inputs (authentication state and entry route) degrade to pairwise strength 2, but unsupported signed-in entry-route combinations and the logged-out direct Start path owned by uc-2 are not new uc-1 scenarios. No BVA because no confirmed input bound; no negative invalid-credential outcome, concurrency, idempotency, CRUD, API-contract, currency, temporal timeout, pagination, empty-state, upload, notification, i18n, perf threshold, or a11y/layout promise is evidenced for this sign-in path. Estimate 2 pairs; max 3, no eviction.'

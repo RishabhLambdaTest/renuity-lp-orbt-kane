@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Submitting the lead entry form empty creates no lead.","kind":"forbidden-presence","risk":"high","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"a new lead attributable to the empty submission"}}}

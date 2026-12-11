@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The LEAD / APPOINTMENT window offers status options Data, Set, Verified, Confirmed and Other.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Data, Set, Verified, Confirmed and Other status options","baseline":null}}}

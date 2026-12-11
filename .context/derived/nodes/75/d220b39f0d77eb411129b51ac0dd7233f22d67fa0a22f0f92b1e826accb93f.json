@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The ORBT Slot Availability page says it refreshes every 2 min.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"contains","operand":"refreshes every 2 min","baseline":null}}}

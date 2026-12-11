@@ -1,0 +1,9 @@
+anchor: ac-169
+combinatorial:
+  reason: ', with no independently varied classes for covering array or numeric input bounds for BVA. Other technique/profile rows (auth failure, validation, API, i18n, a11y, layout, pagination, empty state, currency, media, notifications) have no distinct sourced outcome. No budget ceiling; all 3 existing paths retained.'
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Evolution of sc-55 against uc-38 description/criteria change and source L31-L34: the whole-procedure assertion is removed; only appointment-history date/time is checked before ORBT. State/flow, CRUD observation and temporal capacity edge apply; this is a second sequential appointment rather than an unsourced simultaneous concurrency or retry promise. Data-loss risk requests covering strength=3, with no independently varied classes for covering array or numeric input bounds for BVA. Other technique/profile rows (auth failure, validation, API, i18n, a11y, layout, pagination, empty state, currency, media, notifications) have no distinct sourced outcome. No budget ceiling; all 3 existing paths retained.'

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Dialing Results displays Group, # Calls and View columns and a Total row.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Dialing Results table: Group, # Calls, View columns and Total row"}}}

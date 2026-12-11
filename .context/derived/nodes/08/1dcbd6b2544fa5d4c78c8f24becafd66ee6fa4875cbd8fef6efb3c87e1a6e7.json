@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The prospect-search interface offers a Last Name input.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Last Name input"}}}

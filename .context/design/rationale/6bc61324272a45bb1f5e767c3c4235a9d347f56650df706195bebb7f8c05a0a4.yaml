@@ -1,0 +1,9 @@
+anchor: ac-36
+combinatorial:
+  reason: judged from user-reach risk, degraded to one-input strength=1 for result selection; no ranged input.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: State-flow transition from displayed result to detail; explicit result 'to confirm'. Depends on matching-result journey s1 for precondition, but test establishes its own browser state. No CRUD or persistence asserted by read-only selection. Pairwise strength=2 judged from user-reach risk, degraded to one-input strength=1 for result selection; no ranged input.

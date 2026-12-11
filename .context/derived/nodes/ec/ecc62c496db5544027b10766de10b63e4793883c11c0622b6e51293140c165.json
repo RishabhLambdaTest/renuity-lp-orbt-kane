@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The configured division {{e2e_orbt_division}} lists the configured {{e2e_orbt_market}} market.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"{{e2e_orbt_market}} in {{e2e_orbt_division}} markets","baseline":null}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Generate Job# assigns a job number to the selected job.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"assigned job number for the selected job after Generate Job#"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Dialing Results offers the modes By Result, By Agent, By Call Type and By Queue.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Dialing Results Mode options: By Result, By Agent, By Call Type, By Queue"}}}

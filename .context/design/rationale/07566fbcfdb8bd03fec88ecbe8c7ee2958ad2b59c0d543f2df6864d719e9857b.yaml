@@ -1,0 +1,9 @@
+anchor: ac-88
+combinatorial:
+  reason: by user-reach; one page input degrades to effective strength=1 (straight enumeration).
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Equivalence partitioning by page: Marketing''s Last 100 Leads by Source key differs from CanvassMaster''s loaded-point count. Zoom buttons are observed, but no sourced scale threshold is available. Search/list negative, boundary and empty-result outcomes are not specified for the map; web form, CRUD, auth, API, i18n, a11y, responsiveness and perf techniques cannot assert invented behaviors. Pairwise strength=2 by user-reach; one page input degrades to effective strength=1 (straight enumeration).'

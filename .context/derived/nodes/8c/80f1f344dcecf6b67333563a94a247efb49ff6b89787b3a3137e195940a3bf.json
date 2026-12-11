@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Sales Assignment offers Hide Off Sched and Hide Custom Notes checkboxes.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"Hide Off Sched and Hide Custom Notes checkboxes on Assignment"}}}

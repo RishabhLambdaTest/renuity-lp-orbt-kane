@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing Yes on the duplicate-lead prompt opens the LEAD / APPOINTMENT window.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"LEAD / APPOINTMENT window","baseline":null}}}

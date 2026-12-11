@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "read_basis": "sha256:23930a733be0f184c11014876e89e7d02711172cdbceb259ae3c1eafb7476bb2",
+  "source": {
+    "source_id": "e2e-lead-to-orbt-requirements",
+    "source_cid": "sha256:a58555a7c57fe028223627a068dd07b0385121cd36342d312a5dde7a782c12df"
+  },
+  "use_cases": [
+    {
+      "temp_ref": "n1",
+      "title": "Sign in to LeadPerfection",
+      "description": "The observed user signs in to LeadPerfection through Continue with Microsoft using {{login_user}} and {{login_password}} and answers No to Stay signed in? before accessing the prospect and appointment workflow.",
+      "summary": "Access LeadPerfection for appointment work.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables authenticated access to lead and appointment records.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L5-L5",
+        "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+      },
+      "criteria": [
+        {
+          "text": "LeadPerfection sign-in uses Continue with Microsoft, configured credentials, and No at the Stay signed in? prompt.",
+          "cite": {
+            "anchor": "L5-L5",
+            "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+          }
+        }
+      ],
+      "depends_on_hint": [],
+      "matches_existing": {
+        "cid": "sha256:4f2ac8e3535d1487fd8d0cba7196e8155ba44777f0609ad6a9d99d5494a3452d",
+        "reason": "Same LeadPerfection Microsoft sign-in goal, credentials and No response as the existing use-case; no materially changed promise."
+      }
+    },
+    {
+      "temp_ref": "n2",
+      "title": "Sign in to ORBT",
+      "description": "The observed user signs in to the ORBT site with {{login_user}} and {{login_password}} and answers No to Stay signed in? to access the read-only Slot Availability page; Continue with Microsoft is specified for LeadPerfection only, not ORBT.",
+      "summary": "Access ORBT slot availability with configured credentials.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Enables authenticated review of scheduling capacity.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L5-L5",
+        "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+      },
+      "criteria": [
+        {
+          "text": "ORBT sign-in uses configured credentials and answers No to Stay signed in?; Continue with Microsoft applies only to LeadPerfection.",
+          "cite": {
+            "anchor": "L5-L5",
+            "quote": "Sign-in for both sites: click \"Continue with Microsoft\" (LeadPerfection only), then sign in with {{login_user}} and {{login_password}}, and answer \"No\" to \"Stay signed in?\"."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n3",
+      "title": "Create a lead with a set appointment for an existing prospect",
+      "description": "The observed user opens the existing prospect's Contact Detail record, confirms its prospect ID and lead table, creates another lead despite a within-90-days duplicate prompt by choosing Yes, and saves Product, Qty, Sales Rep, required Source and Sub-Source, appointment date and time, and Set status while Market is automatically filled and not editable; the saved appointment appears in appointment history and its lead row shows the product, Set, date/time and market MAD. The prompt also offers No, but its outcome was left unspecified by the owner.",
+      "summary": "Add and verify a set appointment lead on an existing prospect.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Captures an additional sales opportunity and a scheduled visit for an existing prospect.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L7-L7",
+        "quote": "## Feature 1: Create a lead with a set appointment for an existing prospect (LeadPerfection)"
+      },
+      "cites": [
+        {
+          "anchor": "L7-L7",
+          "quote": "## Feature 1: Create a lead with a set appointment for an existing prospect (LeadPerfection)"
+        },
+        {
+          "anchor": "L12-L13",
+          "quote": "Choosing Yes adds one new row to the LEAD / APPOINTMENT INFO table and opens the \"LEAD / APPOINTMENT\" window for that prospect."
+        },
+        {
+          "anchor": "L16-L17",
+          "quote": "With Product {{e2e_product}}, Qty {{e2e_quantity}}, Sales Rep {{e2e_sales_rep}}, Source {{e2e_source}}, Sub-Source {{e2e_sub_source}}, Appointment date {{e2e_appt_date}}, time {{e2e_appt_time}} and status Set, clicking the save button (an icon titled \"Save Info\") saves the lead."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "An existing prospect's Contact Detail page identifies {{e2e_prospect_id}} and shows a LEAD / APPOINTMENT INFO table.",
+          "cite": {
+            "anchor": "L11-L11",
+            "quote": "The Contact Detail page for a prospect opens at /LeadDetail.html?CustID={{e2e_prospect_id}} and shows \"Prospect ID: {{e2e_prospect_id}}\" and a \"LEAD / APPOINTMENT INFO\" table."
+          }
+        },
+        {
+          "text": "When a lead exists within 90 days, creating another offers Yes and No; Yes adds one lead row and opens its appointment window, while the No outcome is unspecified.",
+          "cite": {
+            "anchor": "L12-L13",
+            "quote": "Clicking the plus icon titled \"Create New Lead\" on a prospect that already has a lead within 90 days shows the prompt \"A lead already exists within the past 90 days. Are you sure you want to create another new lead?\" with Yes and No."
+          }
+        },
+        {
+          "text": "Appointment fields include Product, Qty, Sales Rep, Source, Sub-Source, Appointment Dt with date and time selectors; quick times are 10:00am, 2:00pm, 6:00pm and 7:00pm; statuses are Data, Set, Verified, Confirmed and Other; Market is automatic and read-only.",
+          "cite": {
+            "anchor": "L14-L14",
+            "quote": "The window has Product, Qty, Sales Rep, Source, Sub-Source, Appointment Dt (a date box and a time list), quick time links 10:00am, 2:00pm, 6:00pm and 7:00pm, and status options Data, Set, Verified, Confirmed and Other. Market is filled in automatically and cannot be edited."
+          }
+        },
+        {
+          "text": "Source and Sub-Source are mandatory; saving with both empty highlights both and does not save the appointment.",
+          "cite": {
+            "anchor": "L15-L15",
+            "quote": "Source and Sub-Source are required. Saving with them empty highlights both fields and does not save the appointment."
+          }
+        },
+        {
+          "text": "Saving configured product, quantity, rep, source, sub-source, date, time and Set status saves the lead.",
+          "cite": {
+            "anchor": "L16-L16",
+            "quote": "With Product {{e2e_product}}, Qty {{e2e_quantity}}, Sales Rep {{e2e_sales_rep}}, Source {{e2e_source}}, Sub-Source {{e2e_sub_source}}, Appointment date {{e2e_appt_date}}, time {{e2e_appt_time}} and status Set, clicking the save button (an icon titled \"Save Info\") saves the lead."
+          }
+        },
+        {
+          "text": "After saving, appointment history shows date/time and the lead row shows product, Set, date/time and MAD market.",
+          "cite": {
+            "anchor": "L17-L17",
+            "quote": "After saving, the APPOINTMENT HISTORY table in the window shows a row with the appointment date and time, and the lead row in the LEAD / APPOINTMENT INFO table shows the product, \"Set\", the appointment date and time and the market MAD."
+          }
+        }
+      ],
+      "depends_on_hint": []
+    },
+    {
+      "temp_ref": "n4",
+      "title": "Review ORBT slot availability after scheduling appointments",
+      "description": "The observed user reviews the read-only ORBT Slot Availability page by division, market, day and slot to see current openings or capacity states, including the configured Mad City market; after saving a LeadPerfection appointment, the user checks the independently configured ORBT market, day and slot after at least three minutes for {{e2e_orbt_expected_state}}, and checks that a second appointment for the same sales rep, date and time produces Over capacity after at least three minutes. Appointment times and ORBT slots remain independently configured, as the owner chose not to assert a mapping; Capacity and Access pages are excluded from this review.",
+      "summary": "Monitor read-only ORBT capacity and its response to appointments.",
+      "actors": [
+        "observed automation user"
+      ],
+      "value": "Makes appointment-driven availability and over-capacity visible for scheduling decisions.",
+      "risk": "high",
+      "cite": {
+        "anchor": "L19-L25",
+        "quote": "Each market shows days, and each day shows four slots: 7am, 12pm, 3pm and 6pm. Each slot shows one state: a number of openings, \"Full\", \"Over capacity\" or \"No advisor\"."
+      },
+      "cites": [
+        {
+          "anchor": "L19-L25",
+          "quote": "Each market shows days, and each day shows four slots: 7am, 12pm, 3pm and 6pm. Each slot shows one state: a number of openings, \"Full\", \"Over capacity\" or \"No advisor\"."
+        },
+        {
+          "anchor": "L30-L31",
+          "quote": "After a second appointment is saved for the same sales rep, date and time and at least 3 minutes have passed, the same ORBT slot shows \"Over capacity\"."
+        }
+      ],
+      "criteria": [
+        {
+          "text": "The Slot Availability page displays an Updated time and says it refreshes every 2 min.",
+          "cite": {
+            "anchor": "L23-L23",
+            "quote": "The page is titled \"Slot Availability\" and shows \"Updated <time> · refreshes every 2 min\"."
+          }
+        },
+        {
+          "text": "Available divisions are Mad City, West, East, Northeast, HomeOrg and Statewide; Mad City includes {{e2e_orbt_market}}.",
+          "cite": {
+            "anchor": "L24-L24",
+            "quote": "Division buttons are Mad City, West, East, Northeast, HomeOrg and Statewide. Mad City lists its markets, including {{e2e_orbt_market}}."
+          }
+        },
+        {
+          "text": "Every market shows days with slots 7am, 12pm, 3pm and 6pm; each slot shows a number of openings, Full, Over capacity or No advisor.",
+          "cite": {
+            "anchor": "L25-L25",
+            "quote": "Each market shows days, and each day shows four slots: 7am, 12pm, 3pm and 6pm. Each slot shows one state: a number of openings, \"Full\", \"Over capacity\" or \"No advisor\"."
+          }
+        },
+        {
+          "text": "Availability review does not open or change the Capacity or Access pages.",
+          "cite": {
+            "anchor": "L26-L26",
+            "quote": "Tests must not open or change the Capacity or Access pages."
+          }
+        },
+        {
+          "text": "At least 3 minutes after the first saved appointment, the configured ORBT market/day/slot shows {{e2e_orbt_expected_state}}; no time-to-slot mapping is asserted.",
+          "cite": {
+            "anchor": "L30-L30",
+            "quote": "After an appointment is saved in LeadPerfection (Feature 1) and at least 3 minutes have passed, the ORBT Availability page shows, for market {{e2e_orbt_market}}, day {{e2e_orbt_day}}, slot {{e2e_orbt_slot}}, the state {{e2e_orbt_expected_state}}."
+          }
+        },
+        {
+          "text": "At least 3 minutes after a second appointment for the same sales rep, date and time, the same ORBT slot shows Over capacity.",
+          "cite": {
+            "anchor": "L31-L31",
+            "quote": "After a second appointment is saved for the same sales rep, date and time and at least 3 minutes have passed, the same ORBT slot shows \"Over capacity\"."
+          }
+        }
+      ],
+      "depends_on_hint": [
+        "n3"
+      ]
+    }
+  ]
+}

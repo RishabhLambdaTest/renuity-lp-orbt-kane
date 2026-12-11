@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Saving with Sub-Source empty highlights the Sub-Source field.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"highlighted Sub-Source field","baseline":null}}}

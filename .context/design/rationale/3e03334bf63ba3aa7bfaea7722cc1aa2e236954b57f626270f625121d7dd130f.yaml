@@ -1,0 +1,9 @@
+anchor: ac-136
+combinatorial:
+  reason: (money/data-loss); no cross-input combination on this single edit, so effective strength=1. No negative save or auth outcome is documented; accessibility/layout are global promises but do not define a separate edit outcome. Budget ceiling=3 of 4 candidates.
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State/flow and CRUD persistence apply to a revenue-bearing edit; separate outcome from contract and status. EQP: permitted financing replacement only; no documented numeric bound for BVA. Risk gate strength=3 (money/data-loss); no cross-input combination on this single edit, so effective strength=1. No negative save or auth outcome is documented; accessibility/layout are global promises but do not define a separate edit outcome. Budget ceiling=3 of 4 candidates.'

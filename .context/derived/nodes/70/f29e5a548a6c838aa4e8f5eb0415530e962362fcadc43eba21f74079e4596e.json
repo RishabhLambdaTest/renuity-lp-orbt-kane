@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Every prospect displayed after a last-name search matches the entered last name.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"displayed prospect last name matches the entered last name"}}}

@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Submitting a form with its required fields filled creates a lead.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"a lead corresponding to the submitted lead and appointment request"}}}

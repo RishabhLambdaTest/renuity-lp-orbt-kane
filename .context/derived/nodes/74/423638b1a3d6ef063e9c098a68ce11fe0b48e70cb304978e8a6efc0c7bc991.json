@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After saving, the new lead row shows {{e2e_lead_market}} in the MARKET column.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"{{e2e_lead_market}}","baseline":null}}}

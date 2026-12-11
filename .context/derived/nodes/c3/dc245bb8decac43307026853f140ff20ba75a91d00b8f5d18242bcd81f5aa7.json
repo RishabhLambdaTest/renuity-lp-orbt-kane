@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Security > Import Setup displays each field mapping column heading: Edit, ID, Field Name, Field Type, Value.","kind":"presence","risk":"low","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"field mapping column heading in {Edit, ID, Field Name, Field Type, Value} is visible on Import Setup"}}}

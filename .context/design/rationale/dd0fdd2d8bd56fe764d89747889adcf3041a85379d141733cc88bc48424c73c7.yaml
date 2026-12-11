@@ -1,0 +1,9 @@
+anchor: ac-70
+combinatorial:
+  reason: 'State/flow: group then named report; read-only observation, not report execution. The specific report names and parameter labels are not specified; select a report actually offered by the Name selector, without assuming particular fixture data. Auth risk calls for strength 3, degraded to 1 because there is one report-choice input; no cross-input interaction claim. No sourced invalid-report outcome or BVA bound. Three pairs estimated, ceiling three.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'State/flow: group then named report; read-only observation, not report execution. The specific report names and parameter labels are not specified; select a report actually offered by the Name selector, without assuming particular fixture data. Auth risk calls for strength 3, degraded to 1 because there is one report-choice input; no cross-input interaction claim. No sourced invalid-report outcome or BVA bound. Three pairs estimated, ceiling three.'

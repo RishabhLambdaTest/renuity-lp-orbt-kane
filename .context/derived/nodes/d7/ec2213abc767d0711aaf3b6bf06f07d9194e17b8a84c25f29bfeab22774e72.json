@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The cold-call results expose a row count selector.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"row count selector on cold-call results"}}}

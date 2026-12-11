@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After Transfer, the user can select {{e2e_lead_market}} in the Market list.","kind":"absolute","risk":"high","derived":true,"expected_answer":{"kind":"absolute","operator":"equals","operand":"{{e2e_lead_market}} selected in Market list","baseline":null}}}

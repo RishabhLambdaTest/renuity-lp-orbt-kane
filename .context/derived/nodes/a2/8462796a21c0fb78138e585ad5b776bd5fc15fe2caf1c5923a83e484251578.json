@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Saving the completed Set appointment does not open another confirmation prompt.","kind":"forbidden-presence","risk":"high","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"additional confirmation prompt or Yes button after saving the completed Set appointment","baseline":null}}}

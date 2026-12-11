@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Mad City division lists the configured {{e2e_orbt_market}} market.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"{{e2e_orbt_market}} in Mad City markets","baseline":null}}}

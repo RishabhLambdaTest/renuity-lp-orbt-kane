@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The LEAD / APPOINTMENT window displays quick times 10:00am, 2:00pm, 6:00pm and 7:00pm.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"10:00am, 2:00pm, 6:00pm and 7:00pm quick time links","baseline":null}}}

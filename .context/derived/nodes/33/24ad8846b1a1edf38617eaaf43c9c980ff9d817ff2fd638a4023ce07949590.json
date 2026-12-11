@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"After Log Out, directly opening /Start.html shows the login page.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"login page after opening /Start.html following Log Out","baseline":null}}}

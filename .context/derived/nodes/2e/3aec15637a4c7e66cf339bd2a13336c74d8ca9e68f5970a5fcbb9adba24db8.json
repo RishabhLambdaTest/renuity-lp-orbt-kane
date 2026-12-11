@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing each Contact Detail tab displays that tab's content.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"content of each chosen Contact Detail tab"}}}

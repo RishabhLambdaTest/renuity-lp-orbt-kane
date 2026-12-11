@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Sales > Assignment page displays a Sales Rep / Assigned Appointments section.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Sales Rep / Assigned Appointments section","baseline":null}}}

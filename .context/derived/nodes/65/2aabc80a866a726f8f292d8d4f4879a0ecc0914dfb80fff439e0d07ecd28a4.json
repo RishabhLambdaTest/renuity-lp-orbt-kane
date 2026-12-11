@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"On Job Search, the row-count selector offers 10, 25, 50, 100 and 250.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"10, 25, 50, 100, 250 row-count options"}}}

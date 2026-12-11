@@ -1,0 +1,9 @@
+anchor: ac-20
+combinatorial:
+  reason: '(user-reach, no money/auth/data-loss asserted), effective_t=2 over module × action yielded each module''s expand and choose-page pair; this scenario covers expand. No numeric or length bound: BVA/overflow inapplicable. Stateful-flow applies to expand then select, but each test establishes its own menu. Search/list pagination, CRUD, REST, writes/idempotency, temporal, notification, currency and i18n outcomes are outside this navigation promise; no sourced keyboard/contrast or layout threshold to assert. Estimate 4 candidates, ceiling 3.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Equivalence partitioning groups each module''s observed inventory into a parameterized sweep; covering_array strength=2 (user-reach, no money/auth/data-loss asserted), effective_t=2 over module × action yielded each module''s expand and choose-page pair; this scenario covers expand. No numeric or length bound: BVA/overflow inapplicable. Stateful-flow applies to expand then select, but each test establishes its own menu. Search/list pagination, CRUD, REST, writes/idempotency, temporal, notification, currency and i18n outcomes are outside this navigation promise; no sourced keyboard/contrast or layout threshold to assert. Estimate 4 candidates, ceiling 3.'

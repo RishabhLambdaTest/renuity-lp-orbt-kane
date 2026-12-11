@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing Clear empties the form's entered values.","kind":"forbidden-presence","risk":"high","derived":true,"expected_answer":{"kind":"forbidden-presence","operator":"exists","operand":"previously entered values in the cleared lead entry form"}}}

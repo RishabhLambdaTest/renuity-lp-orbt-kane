@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing LIST changes the Personal Calendar from month view to list view.","kind":"state-transition","risk":"low","derived":true,"expected_answer":{"kind":"state-transition","operator":"equals","operand":"list view","baseline":"month view"}}}

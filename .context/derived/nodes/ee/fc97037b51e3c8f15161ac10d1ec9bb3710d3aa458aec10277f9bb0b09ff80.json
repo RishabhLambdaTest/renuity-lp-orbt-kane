@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Production > Last opens Job Detail with a GENERAL INFORMATION block showing Name, Phone, Email and Address.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"GENERAL INFORMATION block containing Name, Phone, Email and Address on Production > Last Job Detail"}}}

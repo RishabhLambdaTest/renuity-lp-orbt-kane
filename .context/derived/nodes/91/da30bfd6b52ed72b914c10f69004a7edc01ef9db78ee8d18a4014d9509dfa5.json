@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"On Job Search, the Sort By selector offers Asc and Desc.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Asc and Desc sort directions"}}}

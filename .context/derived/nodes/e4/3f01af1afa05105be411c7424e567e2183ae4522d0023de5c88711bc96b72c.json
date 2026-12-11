@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Report Generator displays a Name selector.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Name selector on Report Generator"}}}

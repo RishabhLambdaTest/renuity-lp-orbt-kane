@@ -1,0 +1,9 @@
+anchor: ac-51
+combinatorial:
+  reason: 'EQP: inspect the existing page state only; Filter options and Toggle View behavior are unspecified, so there is no supported negative membership or alternative outcome. Search-list profile applies to list structure only; no pagination, sorting, empty-state or filtering behavior is specified. BVA, auth, CRUD, API, concurrency, idempotency, i18n, a11y, responsiveness, persistence, temporal, currency, media, notification and perf lack grounded outcomes. Five candidates, three-pair ceiling.'
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'EQP: inspect the existing page state only; Filter options and Toggle View behavior are unspecified, so there is no supported negative membership or alternative outcome. Search-list profile applies to list structure only; no pagination, sorting, empty-state or filtering behavior is specified. BVA, auth, CRUD, API, concurrency, idempotency, i18n, a11y, responsiveness, persistence, temporal, currency, media, notification and perf lack grounded outcomes. Five candidates, three-pair ceiling.'

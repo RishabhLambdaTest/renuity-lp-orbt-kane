@@ -1,0 +1,9 @@
+anchor: ac-183
+combinatorial:
+  reason: ', degraded to 1 for a single varied time input; no cross-input covering array is needed. Other technique rows have no distinct sourced outcomes. No budget ceiling.'
+  strength: 3
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: Replaces sc-57 because uc-38 now requires Transfer and time-derived slot in the transferred market rather than an independently configured ORBT slot. State/flow, CRUD observation and temporal capacity edge apply; second appointment is sequential, not an invented concurrency or retry guarantee. The four time equivalence classes and expand_bva results in s2 apply identically; one existing time fixture is used for both saves, and mapping is dynamically derived. Data-loss risk requests strength=3, degraded to 1 for a single varied time input; no cross-input covering array is needed. Other technique rows have no distinct sourced outcomes. No budget ceiling.

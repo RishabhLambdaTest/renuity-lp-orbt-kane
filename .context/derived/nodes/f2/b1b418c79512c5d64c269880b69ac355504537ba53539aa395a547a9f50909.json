@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Pipeline displays Queue, # Leads, Available To Call and View columns and a Totals row.","kind":"presence","risk":"med","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"Pipeline table: Queue, # Leads, Available To Call, View columns and Totals row"}}}

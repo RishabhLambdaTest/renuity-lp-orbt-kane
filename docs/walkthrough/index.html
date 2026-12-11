@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mad City pilot: explore, design and run with kane-cli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e17);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#555c72,#9aa3bf);--line:light-dark(#dde1ec,#262d45);--soft:light-dark(#f4f6fb,#131829);
+--lp:light-dark(#1240e0,#7d98ff);--lpbg:light-dark(#eaf0ff,#141c3c);--kc:light-dark(#c2410c,#ff9a5c);--kcbg:light-dark(#fff1e8,#2c1a10);--cl:light-dark(#0b0d14,#e8ebf5);--clbg:light-dark(#f1f2f5,#1a1e2b);--ob:light-dark(#05794a,#4ad29a);--obbg:light-dark(#e5f7ee,#0d2a20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);max-width:22ch;text-wrap:balance}
+h2{font-size:22px;margin-bottom:6px;text-wrap:balance}
+p{margin:0 0 10px;max-width:70ch}
+code{font:13.5px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+a{color:var(--lp)}
+.band{padding-block:clamp(26px,4vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1000px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);margin-top:14px}
+.lead b{color:var(--ink)}
+.strip{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:26px}
+.node{flex:1 1 150px;border-radius:10px;padding:14px;text-align:center;font-weight:600}
+.node small{display:block;font-weight:400;font-size:13.5px;margin-top:4px;color:var(--ink);opacity:.8}
+.arr{flex:0 0 auto;align-self:center;font-size:22px;color:var(--mute)}
+.c-lp{background:var(--lpbg);color:var(--lp)}
+.c-kc{background:var(--kcbg);color:var(--kc)}
+.c-cl{background:var(--clbg);color:var(--cl)}
+.c-ob{background:var(--obbg);color:var(--ob)}
+.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.result div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.result b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--ob)}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:12px;padding:20px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 20px "Space Grotesk",sans-serif;color:var(--bg)}
+.n-lp{background:var(--lp)}.n-kc{background:var(--kc)}.n-cl{background:var(--cl)}.n-ob{background:var(--ob)}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.stage p{color:var(--mute);font-size:15.5px}
+.stage p b{color:var(--ink)}
+.down{text-align:center;color:var(--mute);font-size:14.5px;padding:8px 0}
+.down span{display:block;font-size:24px;line-height:1}
+.vis{margin-top:12px;display:grid;gap:14px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{border-radius:10px;padding:12px 14px;background:var(--soft);border:1px solid var(--line)}
+.box h3{font-size:14.5px;margin-bottom:8px;color:var(--mute);font-family:Inter,sans-serif;letter-spacing:0;font-weight:600}
+pre{margin:0;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.hl{background:var(--lpbg);color:var(--lp);border-radius:3px;padding:0 3px;font-weight:600}
+.hk{background:var(--kcbg);color:var(--kc);border-radius:3px;padding:0 3px;font-weight:600}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.flip{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px;font-size:15px}
+.pill{display:inline-block;padding:4px 16px;border-radius:999px;font-weight:700;font-size:16px}
+.p-before{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.p-after{background:var(--obbg);color:var(--ob)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+.okm{color:var(--ob);font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sum div{border-radius:12px;padding:16px}
+.sum b{display:block;font:600 19px "Space Grotesk",sans-serif;margin-bottom:4px}
+.sum span{color:var(--ink)}
+.foot{margin-top:18px;color:var(--mute);font-size:15px}
+@media(max-width:720px){.two,.sum,.result{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);flex-basis:100%;text-align:center}.node{flex-basis:100%}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr);padding:16px}}
+
+.c-hold{background:light-dark(#fff6dd,#2e2408);color:light-dark(#8a5a00,#f2c14e)}
+.result{grid-template-columns:repeat(4,minmax(0,1fr))}
+.part{margin:40px 0 16px;padding-top:18px;border-top:2px solid var(--ink)}
+.part small{display:block;font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.part h2{font-size:28px}
+.part p{color:var(--mute);margin-top:8px}
+.split{display:flex;gap:6px;height:44px;margin-top:4px}
+.split div{border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:14.5px;padding:0 8px;text-align:center}
+.tg{border-radius:3px;padding:0 4px;font-weight:600}
+@media(max-width:820px){.result{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Mad City pilot: from exploring the site to a booking that shows in ORBT</h1>
+<p class="lead">There was no PRD. <b>Claude</b> explored the test sites and wrote the requirements. <b>kane-cli</b> turned them into tests, ran them in a real browser and kept the evidence. Part 1 covers the whole LeadPerfection site. Part 2 follows one booking from <b>LeadPerfection</b> into <b>ORBT</b>.</p>
+<div class="strip" aria-label="The five parts, in order">
+<div class="node c-cl">Claude<small>explores, writes the requirements</small></div><div class="arr">→</div>
+<div class="node c-kc">kane-cli<small>generates use-cases and tests</small></div><div class="arr">→</div>
+<div class="node c-lp">LeadPerfection<small>lead and appointment saved</small></div><div class="arr">→</div>
+<div class="node c-ob">ORBT<small>the slot shows Full</small></div><div class="arr">→</div>
+<div class="node c-kc">Evidence<small>every step recorded</small></div>
+</div>
+<div class="result">
+<div><b>2</b>applications explored</div>
+<div><b>53</b>test cases generated</div>
+<div><b>28 of 33</b>site-wide tests passed</div>
+<div><b>Passed</b>booking to ORBT, end to end</div>
+</div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="in">
+<div class="part" style="margin-top:0"><small>Part 1</small><h2>Explore and design: the whole LeadPerfection site</h2><p>10 December 2026. Read-only: nothing was created, edited or sent.</p></div>
+<section class="stage">
+<div class="num n-cl">1</div>
+<div><span class="who c-cl">Claude</span>
+<h2>Claude explores the site and writes the requirements</h2>
+<p>Using the test login, Claude opened all nine modules and wrote down what each page shows and does, one plain sentence per behaviour. Every sentence is tagged as <b>read</b> or <b>changes data</b>.</p>
+<div class="vis two">
+<div class="box"><h3>From the requirements document</h3>
+<pre><span class="tg c-ob">READ</span> The login page offers a
+"Continue with Microsoft" link.
+
+<span class="tg c-hold">CHANGES DATA</span> Editing the prospect's
+name, address or phone and saving.</pre></div>
+<div class="box"><h3>What the document holds</h3>
+<div class="split"><div class="c-ob" style="flex:153">153 read-only behaviours</div><div class="c-hold" style="flex:40">28 change data</div></div>
+<p style="margin:10px 0 0;font-size:14.5px">The tag decides what is safe to test without asking you first.</p></div>
+</div>
+</div>
+</section>
+<div class="down"><span>↓</span>kane-cli reads the document</div>
+<section class="stage">
+<div class="num n-kc">2</div>
+<div><span class="who c-kc">kane-cli</span>
+<h2>kane-cli generates the use-cases and the tests</h2>
+<p>It produced <b>35 use-cases</b> with their acceptance criteria. We approved the 12 that only read and held the rest for your decision. For those 12 it wrote <b>33 test cases</b>. No step was written by hand.</p>
+<div class="box"><h3>35 use-cases</h3>
+<div class="split"><div class="c-ob" style="flex:12">12 approved: read-only</div><div class="c-hold" style="flex:23">23 held: they create, edit or send</div></div></div>
+</div>
+</section>
+<div class="down"><span>↓</span>kane-cli runs the 33 tests in real browsers</div>
+<section class="stage">
+<div class="num n-ob">3</div>
+<div><span class="who c-ob">Run</span>
+<h2>The 33 tests run: 28 pass</h2>
+<p>Sign-in, the Start dashboard, navigation, prospect search and detail, call-center pages, reports, calendars and maps all passed. Of the 5 failures, 2 are likely down to the test data we chose for job search; 3 are still to be reviewed.</p>
+<div class="vis"><figure><img src="evidence-report-33.png" alt="kane-cli evidence report for the 33-test run: 85% pass rate, 28 passed, 5 failed, 41m 26s"><figcaption>Evidence report for this run: 85% pass rate, 28 passed, 5 failed, 41m 26s. The run is labelled Failed because not every test passed.</figcaption></figure></div>
+</div>
+</section>
+<div class="part"><small>Part 2</small><h2>The pilot flow: a booking in LeadPerfection shows in ORBT</h2><p>11 December 2026. You asked us to focus on creating leads, editing prospect and job details, and assigning appointments. This is the flow that passed end to end.</p></div>
+<section class="stage">
+<div class="num n-kc">4</div>
+<div><span class="who c-kc">kane-cli</span>
+<h2>One test for both applications, with values you can change</h2>
+<p>From a second requirements document, kane-cli generated a <b>15-step test</b>. The test holds blanks; the values sit in one file.</p>
+<div class="vis two">
+<div class="box"><h3>Written in the test (shortened)</h3>
+<pre>Set Sales Rep to <span class="hk">{{e2e_sales_rep}}</span>
+Set the time to <span class="hk">{{e2e_appt_time}}</span>
+Transfer the market to <span class="hk">{{e2e_lead_market}}</span>
+…
+In ORBT, check <span class="hk">{{e2e_orbt_market}}</span>,
+<span class="hk">{{e2e_orbt_day}}</span>, <span class="hk">{{e2e_orbt_slot}}</span></pre></div>
+<div class="box"><h3>Values used in this run</h3>
+<pre>prospect       <span class="hl">1554185</span>
+product        <span class="hl">Bath</span>
+sales rep      <span class="hl">Stephens, Luke</span>
+date, time     <span class="hl">12/12/2026</span>  <span class="hl">12:00pm</span>
+lead market    <span class="hl">DL</span>
+ORBT slot      <span class="hl">Duluth (DL)</span> <span class="hl">Sat Dec 12</span> <span class="hl">12pm</span>
+expected       <span class="hl">Full</span></pre></div>
+</div>
+</div>
+</section>
+<div class="down"><span>↓</span>kane-cli opens a browser and signs in</div>
+<section class="stage">
+<div class="num n-lp">5</div>
+<div><span class="who c-lp">LeadPerfection</span>
+<h2>The lead and appointment are created</h2>
+<p>kane-cli opens the prospect, creates a new lead, fills in the product, rep, date and time, moves the market to DL with the Transfer link, and saves.</p>
+<div class="vis two"><figure><img src="run6-lead-form-transferred.jpg" alt="LeadPerfection lead form filled in by kane-cli, with the market transferred to DL"><figcaption>The form as kane-cli filled it. Market shows DL.</figcaption></figure><figure><img src="evidence-lead-run6.png" alt="kane-cli evidence viewer at the step where the lead is saved: the recorded steps on the left and the LeadPerfection lead window on the right, with the appointment in the history as Set"><figcaption>Evidence for this stage, in the evidence viewer: the saved lead, with 12/12/26 12:00pm in the appointment history as Set.</figcaption></figure></div>
+</div>
+</section>
+<div class="down"><span>↓</span>the test waits for LeadPerfection to sync to ORBT</div>
+<section class="stage">
+<div class="num n-ob">6</div>
+<div><span class="who c-ob">ORBT</span>
+<h2>ORBT shows the slot as Full</h2>
+<p>In the same test, kane-cli signs in to ORBT and reads the slot for Duluth (DL), Saturday 12 December, 12pm.</p>
+<div class="flip"><span>Before the booking</span><span class="pill p-before">1 opening</span><span style="font-size:22px;color:var(--mute)">→</span><span>After the booking</span><span class="pill p-after">Full</span></div>
+<div class="vis two"><figure><img src="run6-orbt-slot-full.jpg" alt="ORBT Availability page showing the Duluth slot for Saturday 12 December at 12pm as Full"><figcaption>ORBT's own note on the slot: "Luke Stephens is the only Bath rep and is booked."</figcaption></figure><figure><img src="evidence-steps-run6.png" alt="kane-cli evidence viewer at the last step: the ORBT page with the Duluth 12pm slot Full"><figcaption>Evidence for this stage: the last of 73 recorded actions, on ORBT.</figcaption></figure></div>
+</div>
+</section>
+<div class="down"><span>↓</span>the same booking is checked on Sales Assignment</div>
+<section class="stage">
+<div class="num n-lp">7</div>
+<div><span class="who c-lp">LeadPerfection</span>
+<h2>The appointment sits under its sales rep</h2>
+<p>Two more tests read the Sales Assignment page: the appointment is listed under the rep with the right time and status, and nothing is left under Unassigned.</p>
+<div class="vis"><figure><img src="assign-under-rep.jpg" alt="LeadPerfection Sales Assignment page for market DL on 12 December showing the 3:00pm Set appointment under Stephens, Luke"><figcaption>From the evidence: Sales Assignment, market DL, 12/12/2026. The 3:00pm Set appointment sits under Stephens, Luke.</figcaption></figure></div>
+</div>
+</section>
+<div class="down"><span>↓</span>kane-cli seals the proof</div>
+<section class="stage">
+<div class="num n-kc">8</div>
+<div><span class="who c-kc">kane-cli</span>
+<h2>Evidence from the pilot runs</h2>
+<p>Every run leaves an evidence pack: a screenshot, the logs and a pass or fail for <b>each step</b>. Each test also has a recording you can open.</p>
+<div class="vis"><figure><img src="evidence-report-run6.png" alt="kane-cli evidence report for the booking-to-ORBT run: Passed, 100% pass rate, 11m 47s"><figcaption>Evidence report for the booking-to-ORBT run: Passed, 11m 47s.</figcaption></figure></div>
+<div class="box scroll" style="margin-top:14px"><h3>Pilot runs that passed on 11 December 2026</h3>
+<table>
+<thead><tr><th>Test</th><th>Result</th><th>Steps</th><th>Time</th><th>Recording</th></tr></thead>
+<tbody>
+<tr><td>Booking in LeadPerfection shows as Full in ORBT</td><td class="okm">Passed</td><td>15 of 15</td><td>11 min 47 s</td><td><a href="https://test-manager.lambdatest.com/projects/01M45EY48B9MG46WACZTM9DVKR/test-cases/01M9JMH8ZT4AKMBEJM8BSN3XE5/dashboard/share/US_LFTZ0QW86XPWFQPDZOH65QGTNBIUL2ORWNMRIJWN08F9H3ZDRMTOGTJ8QR1OGHB5?type=summary&agentView=true&fqdn=summary-page">Open</a></td></tr>
+<tr><td>Appointment sits under its sales rep on Sales Assignment</td><td class="okm">Passed</td><td>3 of 3</td><td>4 min 34 s</td><td><a href="https://test-manager.lambdatest.com/projects/01M45EY48B9MG46WACZTM9DVKR/test-cases/01M9JQNV5DWCQZPGW3E43ZNW9V/dashboard/share/US_A6DAU7G6MSIYTVBT7QPRODEXL76ENE7091HB4DXG4P494RYP2OE347JW5QG7NW4B?type=summary&agentView=true&fqdn=summary-page">Open</a></td></tr>
+<tr><td>Appointment is not left under Unassigned</td><td class="okm">Passed</td><td>3 of 3</td><td>4 min 18 s</td><td><a href="https://test-manager.lambdatest.com/projects/01M45EY48B9MG46WACZTM9DVKR/test-cases/01M9JQCMEDEE5J5GWVTW8V6VZ6/dashboard/share/US_5BUN3L1BRD4T5OMMNXU60HIKAS03DX72EZB1P5RKH21Q5I9T8Y3GN1ETAJLXEI5Z?type=summary&agentView=true&fqdn=summary-page">Open</a></td></tr>
+</tbody></table></div>
+</div>
+</section>
+<h2 style="margin:36px 0 14px">In three lines</h2>
+<div class="sum">
+<div class="c-cl"><b>1. Explore</b><span>Claude walks the live sites and writes the requirements. No PRD needed.</span></div>
+<div class="c-kc"><b>2. Design</b><span>kane-cli generates the tests. Rep, time and market are values you change.</span></div>
+<div class="c-ob"><b>3. Execute</b><span>kane-cli books in LeadPerfection, checks ORBT, and keeps the evidence.</span></div>
+</div>
+<p class="foot">Proven so far for one division (Mad City) and one market (Duluth). Editing prospect and job details is designed and waits for test records.</p>
+</div></main>
+</body>
+</html>

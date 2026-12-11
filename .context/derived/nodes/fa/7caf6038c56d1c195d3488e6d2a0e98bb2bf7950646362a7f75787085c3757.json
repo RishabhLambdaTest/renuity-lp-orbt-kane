@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Choosing Log Out from the signed-in user's header menu returns the user to the login page.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"login page after choosing Log Out","baseline":null}}}

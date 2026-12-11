@@ -1,0 +1,9 @@
+anchor: ac-64
+combinatorial:
+  reason: degrades to 1 with one input. No invalid-input or empty-state behavior is promised.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: authored'
+profile_family: unspecified
+surface_state: absent
+technique: 'Required negative search-result family: known nonmatching item must be independently established. Five candidates (4 happy, 1 negative), max_pairs=3; kept by budget_cut. EQP nonmatching class; risk-judged strength=2 degrades to 1 with one input. No invalid-input or empty-state behavior is promised.'

@@ -1,0 +1,48 @@
+---
+assurance:
+  id: t-53
+  base: sha256:117881772054b47a5ec03d386100b30220ee746351d7cd22edb6b236915bca06
+---
+# Duplicate-confirmed Set appointment appears in lead and history
+
+> On an existing prospect with a lead within 90 days, observe the immediate duplicate prompt before the appointment window, choose Yes, enter the specified appointment data, save using the round blue Save Info checkmark in the LEAD INFO panel header without another confirmation, and observe the new lead and appointment history.
+
+## Step 1
+
+Open https://i417tst11.renuityhome.com/ and, if sign-in is required, continue with Microsoft using {{login_user}} and {{login_password}}, answering No to Stay signed in?; reach the signed-in LeadPerfection site.
+
+## Step 2 @verifies ac-140, ac-141
+
+Open the existing prospect's Contact Detail at https://i417tst11.renuityhome.com/LeadDetail.html?CustID={{e2e_prospect_id}}, then assert the page shows Prospect ID: {{e2e_prospect_id}} and the LEAD / APPOINTMENT INFO table.
+
+## Step 3
+
+capture baseline: lead row count in LEAD / APPOINTMENT INFO before choosing Yes
+
+## Step 4 @verifies ac-142, ac-143, ac-170
+
+On that prospect's LEAD / APPOINTMENT INFO table, request Create New Lead using its plus icon on a prospect with a lead within 90 days, then assert the prompt reads 'A lead already exists within the past 90 days. Are you sure you want to create another new lead?', offers Yes and No, and appears while the LEAD / APPOINTMENT window is still absent.
+
+## Step 5 @verifies ac-144, ac-145
+
+Choose Yes on the duplicate-lead prompt, then assert LEAD / APPOINTMENT INFO has exactly one more lead row than the captured baseline and the LEAD / APPOINTMENT window opens.
+
+## Step 6 @verifies ac-146, ac-147, ac-148
+
+In the opened LEAD / APPOINTMENT window, inspect the appointment controls, then assert Product, Qty, Sales Rep, Source, Sub-Source, Appointment Dt date box and time list, quick links 10:00am, 2:00pm, 6:00pm and 7:00pm, and status choices Data, Set, Verified, Confirmed and Other are offered.
+
+## Step 7 @verifies ac-149, ac-150
+
+In that LEAD / APPOINTMENT window, inspect Market without changing it, then assert it is automatically populated and the control is read-only.
+
+## Step 8 @verifies ac-171
+
+In the opened LEAD / APPOINTMENT window, locate the appointment saving control, then assert the round blue checkmark titled Save Info is in the LEAD INFO panel header inside the window, has no text label and is not in the window title bar.
+
+## Step 9 @verifies ac-151, ac-172
+
+In the LEAD / APPOINTMENT window for prospect {{e2e_prospect_id}}, set Product {{e2e_product}}, Qty {{e2e_quantity}}, Sales Rep {{e2e_sales_rep}}, Source {{e2e_source}}, Sub-Source {{e2e_sub_source}}, Appointment Dt {{e2e_appt_date}} and time {{e2e_appt_time}}, choose Set and save using the round blue Save Info checkmark in the LEAD INFO panel header inside the window, then assert APPOINTMENT HISTORY contains a row for {{e2e_appt_date}} and {{e2e_appt_time}} and no additional confirmation prompt or Yes button appears after saving.
+
+## Step 10 @verifies ac-152, ac-153, ac-154, ac-155
+
+On this prospect's LEAD / APPOINTMENT INFO table after saving, inspect the newly added lead row, then assert it displays product {{e2e_product}}, status Set, appointment {{e2e_appt_date}} {{e2e_appt_time}} and market MAD.

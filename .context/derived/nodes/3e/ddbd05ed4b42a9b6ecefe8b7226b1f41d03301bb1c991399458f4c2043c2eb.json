@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"The Sales Schedule grid displays Sales Rep Name, M, A, LA, E, and Transfer column headings.","kind":"presence","risk":"high","derived":true,"expected_answer":{"operator":"exists","operand":"Sales Rep Name, M, A, LA, E, and Transfer column headings on the Sales Schedule grid"}}}

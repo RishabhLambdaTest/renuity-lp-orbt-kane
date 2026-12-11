@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Using Transfer makes the Market list show all markets.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"forall","operand":"all markets available in Market list after Transfer","baseline":null}}}

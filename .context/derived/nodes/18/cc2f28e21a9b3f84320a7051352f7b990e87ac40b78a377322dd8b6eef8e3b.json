@@ -1,0 +1,1 @@
+{"label":"ac","content":{"text":"Job Detail offers a Generate Job# button.","kind":"presence","risk":"high","derived":true,"expected_answer":{"kind":"presence","operator":"exists","operand":"Generate Job# button on Job Detail"}}}

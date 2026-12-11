@@ -1,0 +1,9 @@
+anchor: ac-105
+combinatorial:
+  reason: for this read-only path, degraded to single-input enumeration strength=1; no range, pagination, API, mobile, localization, auth-rule or latency promise is specified.
+  strength: 2
+deferred_bindings: 0
+expected_how: 'expected_mode: inferred'
+profile_family: unspecified
+surface_state: absent
+technique: Web-form empty-state and state-flow apply to the explicit Clear behavior; EQP uses populated-to-empty as the relevant action state. The documented fields and options can be inspected before clearing. Risk-judged strength=2 for this read-only path, degraded to single-input enumeration strength=1; no range, pagination, API, mobile, localization, auth-rule or latency promise is specified.
