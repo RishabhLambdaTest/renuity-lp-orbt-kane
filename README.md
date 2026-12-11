@@ -1,166 +1,121 @@
-# LeadPerfection to ORBT: automated booking check with kane-cli
+# Mad City pilot: LeadPerfection and ORBT, tested with kane-cli
 
-Handover guide for running the pilot flow on other markets and divisions.
+This repository holds everything from the pilot: the requirements written from the live sites, the test cases kane-cli generated from them, and the values those tests use. You can run two things from it:
 
-**Status on 11 December 2026:** the first-booking flow passes end to end in kane-cli on Mad City: a booking made in LeadPerfection and transferred to Duluth (DL) turned the ORBT slot from "1 opening" to "Full". The second-booking test saved both bookings, but the slot stayed "Full" and did not show "Over capacity"; whether it should is an open question. See "Current status" at the end.
+- **Flow A: site-wide checks.** 33 read-only tests across LeadPerfection. They change nothing.
+- **Flow B: booking to availability.** One test books an appointment in LeadPerfection and confirms the slot in ORBT. It creates a real lead.
 
-## 1. What the flow does
+A picture walkthrough of the pilot is in `docs/walkthrough/index.html`.
 
-One test, run by kane-cli in a real Chrome browser, with no manual steps:
+## Before you start
 
-1. Opens LeadPerfection and signs in through Microsoft.
-2. Opens the Contact Detail page of an existing prospect.
-3. Clicks the plus icon "Create New Lead" and answers Yes to the duplicate-lead prompt.
-4. Fills Product, Qty, Sales Rep, Source and Sub-Source.
-5. Fills the appointment date and time and selects status Set.
-6. Clicks Transfer next to Market and picks the target market. This is the last change before saving.
-7. Clicks the blue checkmark "Save Info" in the LEAD INFO panel.
-8. Confirms the appointment appears in APPOINTMENT HISTORY.
-9. Opens ORBT, signs in, and stays on the Availability page.
-10. Checks the page: heading, update line, divisions, markets, four slots per day.
-11. Waits at least 3 minutes for the sync, then reads the slot for the lead's market, day and time and checks it shows the expected state.
+You need:
 
-A second test repeats steps 3 to 8 for a second booking on the same slot and checks the slot shows "Over capacity".
+- macOS with Google Chrome
+- kane-cli, and a TestMu AI account to sign in to it
+- A Microsoft login for the LeadPerfection and ORBT test sites that has no second sign-in step (no code or approval prompt)
 
-## 2. What you need
-
-- kane-cli installed and a TestMu AI account.
-- Google Chrome on the machine that runs the tests.
-- A LeadPerfection and ORBT login that signs in with Microsoft and has no second sign-in step (no Authenticator approval or code).
-- This folder, copied as it is. It holds three things kane-cli needs:
-
-| Path | What it is |
-|---|---|
-| `e2e-lead-to-orbt-requirements.md` | The requirements the tests were generated from |
-| `.context/` | kane-cli's record of use-cases, criteria and tests. Do not edit by hand |
-| `.testmuai/tests/` | The generated tests |
-| `.testmuai/variables/assurance.json` | The values you change per run |
-| `handover-variables.template.json` | The same values with the login left blank, as a starting point |
-
-## 3. Values you change
-
-All of these live in `.testmuai/variables/assurance.json`. Change the `value` of each entry; leave the names as they are. The tests need no editing.
-
-The three address and division entries take effect once the tests are regenerated (see "Current status"). Until then the tests open the Mad City address.
-
-| Variable | What it is | Value used in the pilot |
-|---|---|---|
-| `login_user` | Microsoft login for both sites | the test account |
-| `login_password` | Its password | not written here; set it in the file |
-| `e2e_lp_url` | LeadPerfection address of the division | https://i417tst11.renuityhome.com/ |
-| `e2e_orbt_url` | ORBT Availability page | https://orbt.dev.renuityhome.com/availability |
-| `e2e_orbt_division` | ORBT division button the market is under | Mad City |
-| `e2e_prospect_id` | Existing prospect to book on | 1554185 |
-| `e2e_product` | Product on the lead | Bath |
-| `e2e_quantity` | Quantity | 1 |
-| `e2e_sales_rep` | Sales rep, as shown in the list (Last, First) | Stephens, Luke |
-| `e2e_source` | Lead source (required) | Canvass |
-| `e2e_sub_source` | Lead sub-source (required) | Canvass |
-| `e2e_lead_market` | Market code to transfer the lead to | DL |
-| `e2e_appt_date` | Appointment date, MM/DD/YYYY | 12/12/2026 |
-| `e2e_appt_time` | Appointment time, as shown in the time list | 12:00pm |
-| `e2e_orbt_market` | The same market as ORBT names it | Duluth (DL) |
-| `e2e_orbt_day` | The same day as ORBT writes it | Sat Dec 12 |
-| `e2e_orbt_slot` | The ORBT slot the time falls in | 12pm |
-| `e2e_orbt_expected_state` | What the slot should show after the booking | Full |
-
-### How to choose the values
-
-- **Slot from time.** 7am holds 00:00 to before 12:00. 12pm holds 12:00 to before 15:00. 3pm holds 15:00 to before 18:00. 6pm holds 18:00 to before 00:00. Use the slot start times (7:00am, 12:00pm, 3:00pm, 6:00pm) as appointment times.
-- **Market.** Pick a market that has an advisor in ORBT. A market that shows "No advisor" on every slot will never show a booking. Madison (MAD) is like this today.
-- **Expected state.** Look at the slot in ORBT before the run. If it shows "1 opening", expect "Full". If it already shows "Full", expect "Over capacity".
-- **Fresh slot each run.** Every run creates a real booking. Use a new date or time for each run, or the slot will already be taken.
-- **Day must be on screen.** ORBT shows about six days from today. Pick a date in that range.
-
-## 4. How to run
-
-Sign in to kane-cli once:
+Install kane-cli (macOS, Homebrew) and sign in:
 
 ```bash
+brew install lambdatest/kane/kane-cli
 kane-cli login --oauth
 ```
 
-From this folder, run the first-booking test:
+Clone the repository and run every command below from its top folder:
 
 ```bash
-kane-cli testrun run .testmuai/tests/first-transferred-appointment-appears-in-its-time-mapped-2_test.md --parallel 1 --name lp-orbt-first-booking
+git clone https://github.com/RishabhLambdaTest/renuity-lp-orbt-kane.git
+cd renuity-lp-orbt-kane
 ```
 
-Then run the second-booking test. It makes a first and a second booking on the same slot and checks for "Over capacity" itself, so `e2e_orbt_expected_state` is not used:
+Then open `.testmuai/variables/assurance.json` and fill in the two login values, which are blank in the repository:
+
+```json
+"login_user":     { "value": "your-test-login@example.com", ... },
+"login_password": { "value": "your-password", "secret": true, ... }
+```
+
+Do not commit this file after filling it in.
+
+## Flow A: site-wide read-only checks
+
+**What it does.** Signs in and checks pages across LeadPerfection: the Start dashboard, navigation, prospect search and detail, cold-call search, call-center pages, reports, calendars and maps. Nothing is created, edited or sent.
+
+**Try three tests first** (sign-in, sign-out and the Start dashboard; about 10 minutes):
 
 ```bash
-kane-cli testrun run .testmuai/tests/second-transferred-appointment-displays-over-capacity-in-its-2_test.md --parallel 1 --name lp-orbt-second-booking
+kane-cli testrun run .testmuai/tests/microsoft-sign-in-opens-start-with-the-user-s-name_test.md .testmuai/tests/log-out-returns-to-login_test.md .testmuai/tests/start-dashboard-exposes-named-metrics-and-overview-panels_test.md --parallel 1 --name lp-smoke
 ```
 
-Each run takes about 8 to 10 minutes and prints where its evidence pack was saved. To open the evidence:
+**Run all 33** (four browsers at a time; about 45 minutes):
 
 ```bash
-kane-cli evidence serve <path to the .evidence pack>
+kane-cli testrun run --from-context t-1,t-2,t-3,t-4,t-5,t-6,t-7,t-8,t-9,t-10,t-11,t-12,t-13,t-14,t-15,t-16,t-17,t-18,t-19,t-20,t-21,t-22,t-23,t-24,t-25,t-26,t-27,t-28,t-29,t-30,t-31,t-32,t-33 --parallel 4 --name lp-site-wide
 ```
 
-## 5. How to read the result
+**What to expect.** In the pilot, 28 of the 33 passed. The 5 that failed:
 
-- **Passed:** every step passed. Open the last step in the evidence and confirm its summary names your market, day and slot. In one pilot run the last step passed while reading a different market, so this check matters.
-- **Failed at a LeadPerfection step:** the booking was not made or not saved. The evidence shows the screen at the failed step.
-- **Failed at the last step:** the booking was saved but ORBT did not show the expected state. Check the market has an advisor, the slot mapping, and the state the slot had before the run.
-
-## 6. Plan for other markets and divisions
-
-**Another market in Mad City**
-
-1. In ORBT, find a market with openings and note a slot that shows "1 opening".
-2. Set `e2e_lead_market`, `e2e_orbt_market`, `e2e_sales_rep`, date, time, day, slot and expected state.
-3. Run the first-booking test, then the second-booking test.
-
-**Another division**
-
-Each division has its own LeadPerfection address, prospects, reps and markets. Per division:
-
-1. Confirm the test login works there and can open Contact Detail and create leads.
-2. Pick an existing prospect, a rep and a market with an advisor in ORBT.
-3. Set the variables as above.
-4. Set `e2e_lp_url` to that division's LeadPerfection address and `e2e_orbt_division` to its ORBT division button.
-
-This has not been run on a second division yet. See "Current status".
-
-**When the application changes**
-
-Do not edit the test files. Edit `e2e-lead-to-orbt-requirements.md` and let kane-cli update the tests:
-
-```bash
-kane-cli maintain reconcile --from ./e2e-lead-to-orbt-requirements.md --source-id e2e-lead-to-orbt-requirements --mode agent
-```
-
-## 7. Things to know
-
-- **Transfer must be the last change before Save.** When the market was picked earlier in the form, the lead was saved in its home market.
-- **Answering Yes creates the lead straight away.** A run that fails after that step leaves an empty lead on the prospect.
-- **ORBT is read-only for this flow.** The tests stay on Availability. They never open Capacity or Access.
-- **Leads are not cleaned up.** Bookings made by the tests stay on the prospect until someone removes them.
-- **One alert seen once.** During a manual transfer, LeadPerfection showed "Error Saving Lead" even though the change was saved. Cause unknown.
-
-## 8. Current status and what is not done yet
-
-| Item | Status |
+| Test | Note |
 |---|---|
-| LeadPerfection: create lead, set appointment, save, verify history | Passing in kane-cli |
-| Required Source and Sub-Source validation | Passing |
-| ORBT sign-in and Availability page checks | Passing |
-| Transfer to another market inside the automated run | Passing (run 6: lead saved with market DL) |
-| ORBT slot shows the booking | Passing (run 6: Duluth, Sat Dec 12, 12pm went from "1 opening" to "Full") |
-| Second booking shows "Over capacity" | Not shown (run 7): both bookings saved with market DL, slot went from "1 opening" to "Full" and stayed "Full". Open question for the ORBT team |
-| Address and division as variables (`e2e_lp_url`, `e2e_orbt_url`, `e2e_orbt_division`) | Requirements updated; tests not yet regenerated, so today's tests still open the Mad City address |
-| Running on another division | Not tried |
-| Creating a brand-new prospect | Not covered; the flow starts from an existing prospect |
-| Drag-and-drop assignment on the Assignment page | Not covered |
+| Job search returns matching last-name jobs | Likely test data: uses the last name in `matching_last_name` |
+| Job search excludes a known non-matching job | Likely test data |
+| Milestone grid shows progress columns | Not reviewed yet |
+| Side-menu Home returns to Start | Not reviewed yet |
+| Training shows Watch Now buttons | Not reviewed yet |
 
-## Sales Assignment checks (read-only)
+**Values this flow uses.** `matching_last_name` and `nonmatching_last_name` (for the search tests), and `map_from_date` and `map_to_date` (for the CanvassMaster map). Change them in `assurance.json` if your data differs.
 
-Two more tests confirm that a saved appointment sits under its sales rep on Sales > Assignment and is not left under Unassigned. They read the booking described by the same values (`e2e_sales_rep`, `e2e_lead_market`, `e2e_appt_date`, `e2e_appt_time`) and create nothing. Both passed on 11 December 2026.
+Do not run every file in `.testmuai/tests/` at once. The folder also holds tests that save changes, which are meant to be run one at a time and on purpose.
+
+## Flow B: a booking in LeadPerfection shows in ORBT
+
+**What it does.** In one test: signs in to LeadPerfection, creates a lead with an appointment on a prospect, transfers it to a market, saves, waits for the sync, then signs in to ORBT and checks that market's slot.
+
+**This flow creates a real lead and appointment every time it runs.** Use a test prospect.
+
+**1. Set the values** in `.testmuai/variables/assurance.json`. The pilot used:
+
+| Value | Meaning | Pilot value |
+|---|---|---|
+| `e2e_prospect_id` | Prospect to book on | 1554185 |
+| `e2e_product` | Product | Bath |
+| `e2e_sales_rep` | Sales rep, as shown in the dropdown | Stephens, Luke |
+| `e2e_appt_date`, `e2e_appt_time` | Appointment date and time | 12/12/2026, 12:00pm |
+| `e2e_lead_market` | Market code to transfer the lead to | DL |
+| `e2e_orbt_market` | The same market, as ORBT names it | Duluth (DL) |
+| `e2e_orbt_day`, `e2e_orbt_slot` | Day and slot to read in ORBT | Sat Dec 12, 12pm |
+| `e2e_orbt_expected_state` | What the slot should show afterwards | Full |
+
+The ORBT slot follows from the appointment time: before 12:00 is 7am, 12:00 to before 15:00 is 12pm, 15:00 to before 18:00 is 3pm, 18:00 onwards is 6pm.
+
+Pick a slot that shows "1 opening" in ORBT before the run, so the change to "Full" is visible. Each run uses up that opening, so choose a new date or time for the next run.
+
+**2. Run the booking test** (about 12 minutes):
+
+```bash
+kane-cli testrun run .testmuai/tests/first-transferred-appointment-appears-in-its-time-mapped-3_test.md --parallel 1 --name lp-orbt-first-booking
+```
+
+**3. Check the same booking on Sales Assignment** (read-only; about 9 minutes):
 
 ```bash
 kane-cli testrun run .testmuai/tests/saved-set-appointment-appears-under-its-assigned-sales-rep_test.md .testmuai/tests/saved-assigned-appointment-is-excluded-from-unassigned_test.md --parallel 1 --name lp-assignment-readonly
 ```
+
+**What to expect.** In the pilot the booking test passed all 15 steps: Duluth (DL), Sat Dec 12, 12pm went from "1 opening" to "Full". Both Sales Assignment tests passed.
+
+When the booking test passes, confirm that the last step's summary names your market and day. `PILOT-FLOW-GUIDE.md` has the full detail: every value, how to pick them, and the plan for other markets.
+
+## Seeing the evidence
+
+Every run saves one evidence pack in `.testmuai/evidence/`, with a screenshot, logs and a pass or fail for each step. The run prints the pack's name when it ends. Open it in the viewer:
+
+```bash
+kane-cli evidence serve .testmuai/evidence/NAME-OF-THE-PACK.evidence
+```
+
+The command prints a viewer link; open it in your browser. The pilot's own recordings are linked in `evidence/README.md`.
 
 ## What is in this repository
 
@@ -169,7 +124,16 @@ kane-cli testrun run .testmuai/tests/saved-set-appointment-appears-under-its-ass
 | `leadperfection-requirements.md` | Requirements for the whole LeadPerfection site, written from the live site |
 | `e2e-lead-to-orbt-requirements.md` | Requirements for the booking-to-ORBT flow and the Sales Assignment check |
 | `.testmuai/tests/` | Every test kane-cli generated. Files ending `-2` or `-3` are newer versions of the same test; use the highest number |
-| `.testmuai/variables/assurance.json` | The values the tests use. `login_user` and `login_password` are blank: fill them in locally and do not commit them |
+| `.testmuai/variables/assurance.json` | The values the tests use, with the login left blank |
 | `.context/` | kane-cli's record of the use-cases, acceptance criteria and tests. Do not edit by hand |
-| `docs/walkthrough/` | The picture walkthrough of the pilot (open `index.html`) |
-| `evidence/` | Links to the recorded runs and a results summary |
+| `PILOT-FLOW-GUIDE.md` | The detailed guide to Flow B |
+| `docs/walkthrough/` | The picture walkthrough of the pilot |
+| `evidence/` | Links to the pilot's recorded runs |
+
+## Limits to know
+
+- **One division, one market.** Everything here was proven on Mad City, and Flow B on the Duluth (DL) market only.
+- **The site address is written into the tests.** They open the Mad City address, so another division needs the tests regenerated from the requirements or a first run with `--override-start-url`. Neither has been tried yet.
+- **A second booking on the same slot** left ORBT at "Full" in the pilot and did not show "Over capacity". That test is in the folder but is not a proven pass.
+- **Tests that edit prospect and job details** are in the folder but have not been run. They need records you are happy to have changed.
+- **Changing a test.** Do not edit test files by hand. Edit the requirements document and let kane-cli regenerate: `kane-cli maintain reconcile --from ./e2e-lead-to-orbt-requirements.md --source-id e2e-lead-to-orbt-requirements --mode agent`.
